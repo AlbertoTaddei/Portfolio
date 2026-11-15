@@ -7,17 +7,20 @@ pagination:
   alias: p
 permalink: "progetti/{{ p.cartella }}/"
 ---
-{#- Pagina di un progetto: intestazione, corpo (da progetto.md), vicini. -#}
-<a class="torna" href="{{ '/' | url }}">{{ testi.tornaAiProgetti }}</a>
+{#- Pagina di un progetto: intestazione, corpo (da progetto.md), "a seguire", vicini. -#}
+{% from "monitor.njk" import monitor %}
+{%- set prossimo = progetti[pagination.pageNumber + 1] %}
+<a class="torna" href="{{ '/#progetti' | url }}">{{ testi.tornaAiProgetti }}</a>
 
-<article class="progetto" style="--colore-categoria: {{ p.colore }}">
+<article class="progetto" style="--c: {{ p.colore }}">
   <header class="intestazione">
-    <p class="meta-categoria"><span class="pallino" aria-hidden="true"></span>{{ p.categoria }} · {{ p.anno }}</p>
+    <p class="meta-categoria"><span class="meta">P{{ 101 + pagination.pageNumber }} · {{ p.categoria }} · {{ p.anno }}</span></p>
     <h1>{{ p.titolo }}</h1>
-    {%- if p.software.length or p.crediti or p.contesto %}
+    {%- if p.software.length or p.crediti or p.ruolo or p.contesto %}
     <dl class="fascia">
       {%- if p.software.length %}<div><dt>{{ testi.software }}</dt><dd>{{ p.software | join(", ") }}</dd></div>{% endif %}
       {%- if p.crediti %}<div><dt>{{ testi.crediti }}</dt><dd>{{ p.crediti }}</dd></div>{% endif %}
+      {%- if p.ruolo %}<div><dt>{{ testi.ruolo }}</dt><dd>{{ p.ruolo }}</dd></div>{% endif %}
       {%- if p.contesto %}<div><dt>{{ testi.contesto }}</dt><dd>{{ p.contesto }}</dd></div>{% endif %}
     </dl>
     {%- endif %}
@@ -25,17 +28,41 @@ permalink: "progetti/{{ p.cartella }}/"
     <p class="intro">{{ p.intro }}</p>
     {%- endif %}
   </header>
+  <div class="tubo progetto-copertina">{{ p.copertina.eagerEvidenza | safe }}<span class="vetro" aria-hidden="true"></span></div>
   <div class="corpo">
     {{ p.corpoHtml | safe }}
   </div>
 </article>
 
+{%- if prossimo %}
+{#- A seguire: il prossimo progetto, grande, così chi arriva in fondo sa dove andare. -#}
+<a class="seguire hit" href="{{ prossimo.url | url }}" style="--c: {{ prossimo.colore }}" data-vicino="successivo">
+  <span class="seguire-schermo">{{ monitor(prossimo, prossimo.copertina.webpCasella, effetti[prossimo.categoria], false, 8) }}</span>
+  <span class="seguire-testo">
+    <span class="seguire-etichetta"><span class="lampeggia" aria-hidden="true">●</span> {{ testi.aSeguire }}</span>
+    <span class="titolo-monitor titolo-monitor--grande">{{ prossimo.titolo }}</span>
+    <span class="casella-meta">P{{ 102 + pagination.pageNumber }} · {{ prossimo.categoria }} · {{ prossimo.anno }}</span>
+    {%- if prossimo.ruolo %}<span class="ruolo">{{ testi.ruolo }}: {{ prossimo.ruolo }}</span>{% endif %}
+    <span class="etichetta" style="--b: var(--c)">{{ testi.apriProgetto }}</span>
+  </span>
+</a>
+{%- else %}
+<div class="seguire seguire--fine">
+  <span class="seguire-testo">
+    <span class="seguire-etichetta">{{ testi.fineProgetti }}</span>
+    <span class="fila-bottoni">
+      <a class="etichetta" href="{{ '/#progetti' | url }}" style="--b: var(--giallo)">{{ testi.tuttiIProgetti }}</a>
+      <a class="etichetta etichetta--dx" href="{{ '/#contatti' | url }}" style="--b: var(--verde)">{{ testi.menuContatti }}</a>
+    </span>
+  </span>
+</div>
+{%- endif %}
+
 <nav class="vicini">
   {%- if p.precedente %}
-  <a class="vicini-precedente" href="{{ p.precedente.url | url }}"><span class="vicini-etichetta">{{ testi.precedente }}</span>{{ p.precedente.titolo }}</a>
+  <a class="vicini-precedente" href="{{ p.precedente.url | url }}" data-vicino="precedente"><span class="vicini-etichetta">{{ testi.precedente }}</span>{{ p.precedente.titolo }}</a>
   {%- else %}<span></span>{% endif %}
-  <a class="vicini-tutti" href="{{ '/' | url }}">{{ testi.tuttiIProgetti }}</a>
-  {%- if p.successivo %}
-  <a class="vicini-successivo" href="{{ p.successivo.url | url }}"><span class="vicini-etichetta">{{ testi.successivo }}</span>{{ p.successivo.titolo }}</a>
-  {%- else %}<span></span>{% endif %}
+  <a class="vicini-tutti" href="{{ '/#progetti' | url }}">{{ testi.tuttiIProgetti }}</a>
+  <a class="vicini-successivo" href="{{ '/#contatti' | url }}"><span class="vicini-etichetta">{{ testi.menuContatti }} →</span>{{ testi.contattiBreve or sito.email }}</a>
 </nav>
+{%- if testi.viciniAiuto %}<p class="vicini-aiuto solo-tastiera">{{ testi.viciniAiuto }}</p>{% endif %}

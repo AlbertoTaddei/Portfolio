@@ -1,41 +1,101 @@
 ---
 layout: base.njk
 sezione: progetti
+pienaLarghezza: true
+numeroPagina: 100
 permalink: /
 ---
-{#- Home: filtro per categoria + griglia bento dei progetti. -#}
-<div class="filtro" hidden>
-  <button class="filtro-bottone" type="button" data-categoria="tutti" aria-pressed="true">{{ testi.filtroTutti }}</button>
-  {%- for c in categorieUsate %}
-  <button class="filtro-bottone" type="button" data-categoria="{{ c.slug }}" aria-pressed="false" style="--colore-categoria: {{ c.colore }}"><span class="pallino" aria-hidden="true"></span>{{ c.nome }}</button>
-  {%- endfor %}
-</div>
+{#- Home: apertura (nastro rovinato + showreel), progetti su monitor, chi sono, contatti. -#}
+{% from "monitor.njk" import monitor %}
 
-<div class="griglia">
-  {%- for p in progetti %}
-  <a class="casella{% if p.evidenza %} casella--evidenza{% endif %}" href="{{ p.url | url }}" data-categoria="{{ p.slug }}" style="--colore-categoria: {{ p.colore }}">
-    <span class="casella-immagine">
-      {%- if p.evidenza -%}
-        {{ (p.copertina.eagerEvidenza if loop.first else p.copertina.evidenza) | safe }}
-      {%- else -%}
-        {{ (p.copertina.eagerCasella if loop.first else p.copertina.casella) | safe }}
-      {%- endif -%}
-    </span>
-    <span class="casella-titolo">{{ p.titolo }}</span>
-    <span class="casella-meta"><span class="pallino" aria-hidden="true"></span>{{ p.categoria }} · {{ p.anno }}</span>
-    {%- if p.evidenza and p.intro %}
-    <span class="casella-intro">{{ p.intro }}</span>
+<section class="apertura">
+  <div class="apertura-nastro" aria-hidden="true">
+    {%- if sito.apertura and sito.apertura.video %}
+    <video class="apertura-video" src="{{ ('/' + sito.apertura.video) | url }}"{% if sito.apertura.immagine %} poster="{{ ('/' + sito.apertura.immagine) | url }}"{% endif %} autoplay muted loop playsinline preload="auto"></video>
+    {%- else %}
+    <span class="barre"></span>
     {%- endif %}
-  </a>
-  {%- endfor %}
+  </div>
+  <span class="traccia" aria-hidden="true"></span><span class="traccia traccia--2" aria-hidden="true"></span>
+  <svg class="grana" aria-hidden="true"><rect width="100%" height="100%" filter="url(#f-grana)"/></svg>
+  <span class="righe" aria-hidden="true"></span><span class="vignetta" aria-hidden="true"></span>
+  <div class="osd osd--sx" aria-hidden="true"><span class="lampeggia">●</span> PLAY ►</div>
+  <div class="osd osd--dx" aria-hidden="true">SP <span class="contatore">0:00:00</span><br><span class="osd-data"></span></div>
+  <div class="contenitore apertura-testo">
+    <h1 class="apertura-nome"><span class="doppia singhiozzo">{{ sito.nome }}</span></h1>
+    {%- if testi.aperturaTesto %}<p class="testo apertura-frase">{{ testi.aperturaTesto }}</p>{% endif %}
+    <div class="fila-bottoni">
+      {%- if sito.showreel %}
+      <a class="etichetta" href="{{ ('/' + sito.showreel.video) | url }}" data-showreel style="--b: var(--rosso)">► {{ testi.guardaShowreel }}{% if sito.showreel.durata %} <span class="etichetta-nota">{{ sito.showreel.durata }}</span>{% endif %}</a>
+      {%- endif %}
+      <a class="etichetta etichetta--dx" href="#progetti">{{ testi.guardaIProgetti }}</a>
+      {%- if sito.versioneCompatta %}
+      <a class="etichetta" href="{{ '/compatta/' | url }}" style="--b: var(--azzurro)">{{ testi.versioneCompatta }}</a>
+      {%- endif %}
+    </div>
+  </div>
+</section>
+
+<div class="contenitore">
+  <section id="progetti" class="sezione">
+    <h2 class="pagina-titolo"><span class="pagina-numero" style="background: var(--giallo)">100</span>{{ testi.menuProgetti }}</h2>
+  </section>
+
+  <div class="elenco">
+    <div class="elenco-evidenza">
+      {%- for p in progetti %}{% if p.evidenza %}
+      <a class="casella casella--evidenza hit" href="{{ p.url | url }}" data-categoria="{{ p.slug }}" style="--c: {{ p.colore }}">
+        <span class="schermo">{{ monitor(p, p.copertina.webpEvidenza, effetti[p.categoria], loop.first, 7) }}</span>
+        <span class="info">
+          <span class="alone" aria-hidden="true"></span>
+          <span class="info-riga">
+            <span class="meta">P{{ 100 + loop.index }} · {{ p.categoria }} · {{ p.anno }}</span>
+            <span class="in-onda" aria-hidden="true"><span class="lampeggia">●</span> {{ testi.inOnda }}</span>
+          </span>
+          <span class="titolo-monitor titolo-monitor--grande">{{ p.titolo }}</span>
+          {%- if p.intro %}<span class="testo">{{ p.intro }}</span>{% endif %}
+          {%- if p.ruolo %}<span class="ruolo">{{ testi.ruolo }}: {{ p.ruolo }}</span>{% endif %}
+          <span class="etichetta" style="--b: var(--c)">{{ testi.apriProgetto }}</span>
+        </span>
+      </a>
+      {%- endif %}{% endfor %}
+    </div>
+
+    {#- Tutti i progetti (anche quelli in evidenza), con il filtro per categoria sopra. -#}
+    <div class="elenco-tutti">
+      <h3 class="elenco-altri">{{ testi.tuttiIProgetti }}</h3>
+      <div class="filtro" hidden>
+        <span class="filtro-titolo">{{ testi.filtraPer }}</span>
+        <div class="filtro-tasti">
+          <button class="filtro-bottone tab" type="button" data-categoria="tutti" aria-pressed="true" style="--k: var(--testo)">{{ testi.filtroTutti }}<span class="tab-numero">{{ progetti.length }}</span></button>
+          {%- for c in categorieUsate %}
+          <button class="filtro-bottone tab" type="button" data-categoria="{{ c.slug }}" aria-pressed="false" style="--k: {{ c.colore }}">{{ c.nome }}<span class="tab-numero">{{ c.quanti }}</span></button>
+          {%- endfor %}
+        </div>
+        <span class="filtro-stato" aria-live="polite"></span>
+      </div>
+    </div>
+    <div class="griglia">
+      {%- for p in progetti %}
+      <a class="casella hit" href="{{ p.url | url }}" data-categoria="{{ p.slug }}" style="--c: {{ p.colore }}">
+        {{ monitor(p, p.copertina.webpCasella, effetti[p.categoria], false, 10) }}
+        <span class="titolo-monitor"><span class="numero">{{ 100 + loop.index }}</span> {{ p.titolo }}</span>
+        <span class="casella-meta">{{ p.categoria }} · {{ p.anno }}</span>
+        {%- if p.ruolo %}<span class="casella-ruolo">{{ p.ruolo }}</span>{% endif %}
+      </a>
+      {%- endfor %}
+    </div>
+  </div>
+
+  <section id="chi-sono" class="sezione">
+    <h2 class="pagina-titolo"><span class="pagina-numero" style="background: var(--azzurro)">200</span>{{ testi.menuAbout }}</h2>
+    {% include "chi-sono.njk" %}
+  </section>
+
+  <section id="contatti" class="sezione">
+    <h2 class="pagina-titolo"><span class="pagina-numero" style="background: var(--verde)">300</span>{{ testi.contatti }}</h2>
+    {% include "contatti.njk" %}
+  </section>
 </div>
 
 <script type="module" src="{{ '/script/filtro.js' | url }}"></script>
-
-<footer class="piede">
-  <span class="piede-contatti">
-    <a href="mailto:{{ sito.email }}">{{ sito.email }}</a>
-    {%- if sito.linkedin %} · <a href="{{ sito.linkedin }}" target="_blank" rel="noopener">LinkedIn</a>{% endif %}
-  </span>
-  <a href="{{ '/about/' | url }}">{{ testi.aboutLink }}</a>
-</footer>

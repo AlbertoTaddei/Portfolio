@@ -3,6 +3,8 @@
 
 import { leggiDati, caricaProgetti, caricaAbout } from "./strumenti/contenuti.js";
 import { slugCategoria } from "./strumenti/testo.js";
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 
 // Cartella dei contenuti (i test ne usano una diversa).
 const CONTENUTI = process.env.CONTENUTI || "contenuti";
@@ -11,9 +13,11 @@ const PREFISSO = process.env.PATH_PREFIX || "/";
 const SITO_URL = process.env.SITO_URL || "";
 
 // Font copiati da node_modules nel sito (niente Google Fonts esterni).
+// VT323: titoli e scritte "da televideo" · IBM Plex Mono: testi · Permanent Marker: etichette.
 const FONT = {
-  "space-grotesk": ["500", "700"],
-  "space-mono": ["400", "700"],
+  "vt323": ["400"],
+  "ibm-plex-mono": ["400", "500"],
+  "permanent-marker": ["400"],
 };
 
 export default function (eleventyConfig) {
@@ -35,7 +39,15 @@ export default function (eleventyConfig) {
     eleventyConfig.addPassthroughCopy({ [`node_modules/@fontsource/${famiglia}/LICENSE`]: `stile/font/LICENSE-${famiglia}.txt` });
   }
 
+  // Video e immagini dell'apertura e dello showreel (contenuti/media/).
+  if (existsSync(join(CONTENUTI, "media"))) {
+    eleventyConfig.addPassthroughCopy({ [join(CONTENUTI, "media")]: "media" });
+  }
+
   eleventyConfig.addWatchTarget(CONTENUTI);
+
+  // Versione compatta spenta in impostazioni.json → la pagina non viene creata.
+  if (!leggiDati(CONTENUTI).sito.versioneCompatta) eleventyConfig.ignores.add("modelli/compatta.njk");
 
   // I contenuti vengono letti una volta per costruzione.
   const opzioni = () => ({ prefisso: PREFISSO, uscita: eleventyConfig.directories.output });
@@ -49,11 +61,16 @@ export default function (eleventyConfig) {
   eleventyConfig.addGlobalData("about", () => caricaAbout(CONTENUTI, opzioni()));
   // Categorie che hanno almeno un progetto (per i bottoni del filtro).
   eleventyConfig.addGlobalData("categorieUsate", async () => {
-    const usate = new Set((await caricaUnaVolta()).map((p) => p.categoria));
+    const tutti = await caricaUnaVolta();
+    const usate = new Set(tutti.map((p) => p.categoria));
     return leggiDati(CONTENUTI).sito.categorie
       .filter((c) => usate.has(c.nome))
-      .map((c) => ({ ...c, slug: slugCategoria(c.nome) }));
+      .map((c) => ({ ...c, slug: slugCategoria(c.nome), quanti: tutti.filter((p) => p.categoria === c.nome).length }));
   });
+  // Effetto "materico" di ogni categoria sui monitor (vedi stile.css, sezione Monitor).
+  eleventyConfig.addGlobalData("effetti", () =>
+    Object.fromEntries(leggiDati(CONTENUTI).sito.categorie.map((c) => [c.nome, c.effetto || "nastro"]))
+  );
 
   return {
     dir: { input: "modelli", includes: "_base", output: "_site" },

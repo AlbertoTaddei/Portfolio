@@ -1,4 +1,4 @@
-{#- Scheletro comune a tutte le pagine: testa, barra in alto, contenuto. -#}
+{#- Scheletro comune a tutte le pagine: testa, barra in alto, contenuto, showreel, piede. -#}
 <!doctype html>
 <html lang="it">
 <head>
@@ -12,15 +12,70 @@
   <link rel="stylesheet" href="{{ '/stile/stile.css' | url }}">
 </head>
 <body>
-  <header class="barra contenitore">
-    <a class="barra-nome" href="{{ '/' | url }}">{{ sito.nome }}</a>
-    <nav class="barra-menu">
-      <a href="{{ '/' | url }}"{% if sezione == "progetti" %} aria-current="page"{% endif %}>{{ testi.menuProgetti }}</a>
-      <a href="{{ '/about/' | url }}"{% if sezione == "about" %} aria-current="page"{% endif %}>{{ testi.menuAbout }}</a>
+{%- set numero = numeroPagina or ((101 + pagination.pageNumber) if pagination else 100) %}
+{#- Filtri SVG usati dagli effetti dei monitor e dell'apertura (non si vedono da soli). -#}
+{% include "filtri.njk" %}
+
+<header class="barra" id="inizio">
+  <div class="contenitore barra-dentro">
+    <a class="barra-nome voce" href="{{ '/' | url }}"><span class="barra-quadrato" aria-hidden="true"></span>{{ sito.nome }}</a>
+    <nav class="barra-menu" aria-label="Menu principale">
+      <a class="voce" data-spia="progetti" href="{{ '/#progetti' | url }}"{% if sezione == "progetti" %} aria-current="page"{% endif %}>{{ testi.menuProgetti }}</a>
+      {%- if sezione == "compatta" %}
+      <a class="voce" href="{{ '/' | url }}">{{ testi.versioneEstesa }}</a>
+      {%- elif sito.versioneCompatta %}
+      <a class="voce" href="{{ '/compatta/' | url }}">{{ testi.versioneCompatta }}</a>
+      {%- endif %}
+      <a class="voce" data-spia="chi-sono" href="{{ '#chi-sono' if page.url == '/' else ('/about/' | url) }}"{% if sezione == "about" %} aria-current="page"{% endif %}>{{ testi.menuAbout }}</a>
+      <a class="voce" data-spia="contatti" href="{{ '/#contatti' | url }}">{{ testi.menuContatti }}</a>
+      <button class="suono" type="button" aria-pressed="false" hidden data-acceso="{{ testi.suonoAcceso }}" data-spento="{{ testi.suonoSpento }}"><span class="led" aria-hidden="true"></span><span class="suono-scritta">{{ testi.suonoSpento }}</span></button>
     </nav>
-  </header>
-  <main class="contenitore">
-    {{ content | safe }}
-  </main>
+  </div>
+  {#- Contanastro: la riga gialla si allunga man mano che scorri la pagina. -#}
+  <span class="barra-avanzamento" aria-hidden="true"></span>
+</header>
+{#- Numero di pagina digitato sulla tastiera, come sul Televideo (script/guida.js). -#}
+<div class="osd-pagina" aria-live="polite" hidden data-errore="{{ testi.paginaNonTrovata }}" data-indice="{{ testi.inQuestaPagina }}"></div>
+
+<main{% if not pienaLarghezza %} class="contenitore pagina"{% endif %}>
+  {{ content | safe }}
+</main>
+
+{#- Piè di pagina "da Televideo": una frase a caso tra quelle in testi.json (piedeFrasi). -#}
+<footer class="piede contenitore">
+  <span>{{ testi.fineCanale }} {{ numero }} <span class="lampeggia" aria-hidden="true">█</span></span>
+  {%- if testi.piedeAiuto %}<span class="piede-aiuto solo-tastiera">{{ testi.piedeAiuto }}</span>{% endif %}
+  {%- if testi.piedeFrasi and testi.piedeFrasi.length %}
+  <span class="piede-frase" data-frasi="{{ testi.piedeFrasi | join('|') }}">{{ testi.piedeFrasi[0] }}</span>
+  {%- endif %}
+</footer>
+
+{%- if sito.showreel %}
+{#- Lettore dello showreel: un videoregistratore a tutto schermo. Si apre da ogni link con data-showreel o da …/#showreel. -#}
+<dialog class="vcr" id="showreel" aria-label="{{ testi.menuShowreel }}">
+  <div class="vcr-dentro">
+    <div class="vcr-osd" aria-hidden="true"><span class="vcr-stato">► PLAY</span><span class="vcr-tempo">0:00:00</span></div>
+    <div class="vcr-tubo">
+      <video class="vcr-video" src="{{ ('/' + sito.showreel.video) | url }}"{% if sito.showreel.immagine %} poster="{{ ('/' + sito.showreel.immagine) | url }}"{% endif %} preload="none" playsinline controls></video>
+      <span class="vcr-traccia" aria-hidden="true"></span>
+      <span class="vcr-barre" style="--h: 5%; --d: 1.1s" aria-hidden="true"></span><span class="vcr-barre" style="--h: 2%; --d: 1.7s; --r: -.6s" aria-hidden="true"></span><span class="vcr-barre" style="--h: 8%; --d: 2.3s; --r: -1.4s" aria-hidden="true"></span>
+      <span class="vetro" aria-hidden="true"></span>
+    </div>
+    <div class="vcr-tasti">
+      <button type="button" class="tasto" data-vcr="indietro" aria-pressed="false">{{ testi.showreelIndietro }}</button>
+      <button type="button" class="tasto" data-vcr="play">{{ testi.showreelPlay }}</button>
+      <button type="button" class="tasto" data-vcr="avanti" aria-pressed="false">{{ testi.showreelAvanti }}</button>
+      <button type="button" class="tasto tasto--esci" data-vcr="esci">{{ testi.showreelEsci }}</button>
+    </div>
+  </div>
+</dialog>
+{%- endif %}
+
+{#- Elenco delle pagine del "Televideo": numero → indirizzo. Si aggiorna da solo con i progetti. -#}
+<script type="application/json" id="pagine">{"100":"{{ '/' | url }}","200":"{{ '/about/' | url }}","300":"{{ '/#contatti' | url }}"{% for p in progetti %},"{{ 100 + loop.index }}":"{{ p.url | url }}"{% endfor %}}</script>
+<script type="module" src="{{ '/script/tv.js' | url }}"></script>
+<script type="module" src="{{ '/script/guida.js' | url }}"></script>
+<script type="module" src="{{ '/script/magnete.js' | url }}"></script>
+<script type="module" src="{{ '/script/torcia.js' | url }}"></script>
 </body>
 </html>

@@ -1,0 +1,16 @@
+{#- Presentazione: usata nella home (sezione "Chi sono") e nella pagina /about/. -#}
+<div class="about{% if not about.foto %} about--senza-foto{% endif %}">
+  <div class="tubo about-foto"{% if testi.condensaAiuto %} data-aiuto="{{ testi.condensaAiuto }}"{% endif %}>
+    {%- if about.foto %}{{ about.foto | safe }}{% else %}<span class="barre"></span>{% endif %}
+    <span class="vetro" aria-hidden="true"></span>
+  </div>
+  <script type="module" src="{{ '/script/condensa.js' | url }}"></script>
+  <div class="about-testo">
+    {%- if about.sottotitolo %}<p class="sottotitolo">{{ about.sottotitolo }}</p>{% endif %}
+    <div class="about-corpo testo">{{ about.corpoHtml | safe }}</div>
+    {%- if about.frase %}<p class="frase">{{ about.frase }}</p>{% endif %}
+    {%- if about.software.length %}
+    <dl class="fascia"><div><dt>{{ testi.software }}</dt><dd>{{ about.software | join(" · ") }}</dd></div></dl>
+    {%- endif %}
+  </div>
+</div>

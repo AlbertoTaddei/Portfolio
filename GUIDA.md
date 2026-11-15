@@ -45,6 +45,7 @@ Puoi aprire e modificare i file con qualsiasi editor di testo. Il Blocco note va
 | `ordine` | no | un numero: i progetti con il numero più basso vengono prima |
 | `software` | no | separati da virgole: `Blender, DaVinci Resolve` |
 | `crediti` | no | testo libero: `Regia — Alberto · Fotografia — Nome` |
+| `ruolo` | no | cosa hai fatto tu, es. `Regia · Montaggio`: compare nella home sotto i progetti in evidenza e nella scheda |
 | `contesto` | no | es. il corso o l'università |
 | `bozza` | no | `sì` = il progetto resta nascosto finché non è pronto |
 
@@ -200,3 +201,63 @@ Gli **avvisi** (`Avviso: …`) non bloccano niente: ti segnalano possibili error
 - **Struttura delle pagine:** in `modelli/` (`index.njk` = home, `progetto.njk`, `about.njk`, `404.njk`, `_base/base.njk` = parti comuni).
 - **Filtro:** `script/filtro.js`.
 - Prima di pubblicare modifiche al codice: `npm test` (devono passare tutti i test).
+
+---
+
+## 11. Showreel, video di apertura ed effetti dei monitor
+
+**Showreel e video di apertura** stanno in `contenuti/media/` e si impostano in `impostazioni.json`:
+
+```
+"showreel": { "video": "media/showreel.mp4", "immagine": "media/showreel.jpg", "durata": "1:39" },
+"apertura": { "video": "media/apertura.mp4", "immagine": "media/apertura.jpg" }
+```
+
+- Lo showreel si apre a tutto schermo dal bottone in apertura e dalla voce **► Showreel** del menu; l'indirizzo `…/#showreel` lo apre direttamente (comodo da mandare).
+- Il video di apertura è un loop breve e leggero (10–15 secondi, 960 px, pochi MB). Il suo audio si sente solo con **Suono acceso**, passato attraverso un "vecchio nastro".
+- Per cambiarli basta sostituire i file con lo stesso nome. Usa MP4 H.264 (non HEVC/H.265: Firefox e molti browser non lo riproducono). Se togli `showreel` o `apertura` dal file, il sito li nasconde da solo.
+- **Interruttori** (in `impostazioni.json`): `"attivo": false` dentro `showreel` nasconde lo showreel (bottone, menu e lettore) senza cancellare niente; `"versioneCompatta": false` toglie la pagina compatta e i suoi link. Per riaccenderli scrivi `true`.
+
+**Effetto dei monitor**: ogni categoria in `impostazioni.json` ha un `"effetto"`. L'effetto è pieno da lontano, si dirada quando il mouse si avvicina e sparisce sopra il monitor.
+
+| Effetto | Com'è |
+|---|---|
+| `found-footage` | bianco e nero, frange rosso/blu, graffi verticali, data e ora in basso |
+| `pixel` | pixel a scalini che diventano nitidi |
+| `fuori-fuoco` | sfocato con i colori sdoppiati |
+| `nastro` | nastro consumato: strappi laterali e trattini bianchi |
+
+**Versione compatta** (`/compatta/`, link "▣ Versione compatta" nel menu e in apertura): indice del Televideo, anteprima su un televisore e telecomando con i filtri. Si aggiorna da sola con i progetti: non c'è niente da modificare a mano. Si spegne con `"versioneCompatta": false` in `impostazioni.json`. Le sue scritte (titolo, frase, aiuto) sono in `testi.json` e iniziano con `compatta…`.
+
+**Piè di pagina**: a ogni visita compare una frase a caso "da Televideo", presa dall'elenco `piedeFrasi` in `contenuti/testi.json`. Per aggiungerne una scrivila tra virgolette, separata dalle altre da una virgola:
+
+```
+"piedeFrasi": [
+  "Sottotitoli a pagina 777",
+  "La tua nuova frase"
+]
+```
+
+Email, LinkedIn e curriculum stanno solo nella sezione Contatti (`impostazioni.json`), per non ripeterli.
+
+
+**Home, griglia "Tutti i progetti":** dopo i progetti in evidenza c'è il filtro per categoria e la griglia con *tutti* i progetti (anche quelli in evidenza). Sotto ogni casella compaiono categoria, anno e, se c'è, il `ruolo` del progetto (una riga; se è lungo viene tagliato con "…").
+
+**Condensa sulla foto "Chi sono":** la foto parte appannata e si pulisce passando il mouse (o il dito, in orizzontale); la condensa torna piano. Lo script è `script/condensa.js`, la scritta "Pulisci il vetro" è `condensaAiuto` in `testi.json`. Con "riduci movimento" attivo nel sistema l'effetto non parte e la foto resta nitida.
+
+**Magnete sui monitor:** passando il mouse su un monitor o su una copertina, attorno al cursore i colori si separano in rosso/verde/blu e tornano insieme quando ti fermi. Solo con il mouse (non su touch) e non con "riduci movimento". Script: `script/magnete.js`; stile: `.magnete` in `stile.css`. Per toglierlo basta cancellare la riga di `magnete.js` in `modelli/_base/base.njk`.
+
+**Magnete su tutto:** il magnete (`script/magnete.js`) funziona sui monitor e su ogni testo o immagine che il mouse tocca: attorno al cursore compaiono due copie rossa e azzurra che si separano con la velocità e tornano unite quando ti fermi. Solo con il mouse (non su touch) e non con "riduci movimento". Per toglierlo cancella la riga `magnete.js` in `modelli/_base/base.njk`.
+Le *celle da Televideo* (blocchi di testo che diventano colore pieno al passaggio) sono **messe da parte**: il codice c'è ancora in `stile.css`, ma spento (per riaccenderle cambia `(min-width: 99999px)` in `(hover: hover)` nella sezione "Magnete sul testo e celle").
+
+**Guida alla navigazione** (`script/guida.js`, tutto automatico):
+- *Contanastro*: la riga gialla sotto la barra in alto si allunga mentre scorri la pagina.
+- *Menu*: nella home si accende la voce della sezione che stai guardando (Progetti, Chi sono, Contatti).
+- *Numeri di pagina da Televideo*: digitando tre cifre sulla tastiera si va a quella pagina (100 home, 200 chi sono, 300 contatti, 101… i progetti nell'ordine della home). I numeri si aggiornano da soli; il suggerimento nel piè di pagina è `piedeAiuto` in `testi.json`.
+- *Pagina progetto*: sotto la copertina compare l'indice delle sezioni (se nel testo ci sono almeno tre titoli `##`); in fondo c'è "A seguire" con il progetto successivo, e con le frecce ← → della tastiera si cambia progetto.
+- *Contatti*: il tasto "Copia indirizzo" copia l'email negli appunti.
+- *Cambio pagina*: lo schermo si chiude in una riga e si riaccende (solo nei browser che lo supportano; regola `@view-transition` in `stile.css`).
+
+**Suoni (con "Suono acceso"):** all'ingresso il sottofondo del video di apertura "parte come un nastro": il video è un po' più lento e grave e prende velocità, mentre un filtro risonante si apre piano (stile synthwave). Scorrendo via dall'apertura non si spegne: scende a volume di sottofondo, ovattato e con più chorus. Le card dei progetti, al passaggio, fanno il suono della cassetta. Tutto in `script/tv.js` (`collegaSottofondo`, `volumeSottofondo`, `effetto`).
+
+**Torcia sul vetro:** attorno al cursore le righe di scansione si accendono appena e compare un leggero bagliore verde (`script/torcia.js`, stile `.torcia` in `stile.css`). Per renderla più o meno forte cambia i valori di opacità (`.16` righe, `.07` bagliore) in `.torcia`; per toglierla cancella la riga `torcia.js` in `modelli/_base/base.njk`. Solo con il mouse e non con "riduci movimento".

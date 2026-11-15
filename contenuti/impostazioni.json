@@ -1,13 +1,40 @@
 {
-  "nome": "Nome Cognome",
-  "descrizioneSito": "Portfolio di Nome Cognome: film, render e videogiochi.",
-  "email": "nome@esempio.it",
-  "linkedin": "https://www.linkedin.com/in/...",
-  "curriculum": "https://drive.google.com/...",
+  "nome": "Alberto Taddei",
+  "descrizioneSito": "Portfolio di Alberto Taddei: cinema, render 3D, narrazione e progetti interattivi.",
+  "email": "alby.taddei@gmail.com",
+  "linkedin": "https://www.linkedin.com/in/alberto-taddei-47b2723b7/",
+  "curriculum": "https://drive.google.com/file/d/1gUxH2Jw6rWc5BsXgqUZihHu_B2zMVNAS/view",
   "categorie": [
-    { "nome": "Film Making", "colore": "#ef4444" },
-    { "nome": "Renders",     "colore": "#facc15" },
-    { "nome": "Videogames",  "colore": "#38bdf8" },
-    { "nome": "Others",      "colore": "#4ade80" }
-  ]
+    {
+      "nome": "Film Making",
+      "colore": "#ef4444",
+      "effetto": "found-footage"
+    },
+    {
+      "nome": "Renders",
+      "colore": "#facc15",
+      "effetto": "fuori-fuoco"
+    },
+    {
+      "nome": "Videogames",
+      "colore": "#38bdf8",
+      "effetto": "pixel"
+    },
+    {
+      "nome": "Others",
+      "colore": "#4ade80",
+      "effetto": "nastro"
+    }
+  ],
+  "versioneCompatta": false,
+  "showreel": {
+    "attivo": false,
+    "video": "media/showreel.mp4",
+    "immagine": "media/showreel.jpg",
+    "durata": "1:39"
+  },
+  "apertura": {
+    "video": "media/apertura.mp4",
+    "immagine": "media/apertura.jpg"
+  }
 }

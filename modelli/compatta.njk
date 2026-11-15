@@ -1,0 +1,81 @@
+---
+layout: base.njk
+sezione: compatta
+numeroPagina: 100
+titoloPagina: Versione compatta
+permalink: compatta/
+---
+{#- Versione compatta: indice del Televideo + anteprima su un televisore + telecomando in basso.
+    Tutto viene da contenuti/: non c'è niente da aggiornare qui a mano. -#}
+<div class="compatta">
+  <div class="compatta-fascia">
+    <h1 class="compatta-nome"><span class="doppia">{{ sito.nome }}</span></h1>
+    <p class="compatta-frase">{{ testi.compattaFrase }}</p>
+  </div>
+
+  <div class="compatta-colonne">
+    <div class="indice">
+      <div class="indice-testa"><span>{{ testi.compattaIndice }} · <span class="indice-conta">{{ progetti.length }}</span> {{ testi.compattaPagine }}</span><span class="solo-largo">{{ testi.compattaColonna }}</span></div>
+      {%- for p in progetti %}
+      {%- set img = p.copertina.webpEvidenza %}
+      <a class="riga{% if loop.first %} riga--scelta{% endif %}" href="{{ p.url | url }}" style="--c: {{ p.colore }}"
+         data-categoria="{{ p.slug }}" data-numero="{{ 100 + loop.index }}" data-effetto="{{ effetti[p.categoria] }}"
+         data-src="{{ img.src }}" data-srcset="{{ img.srcset }}" data-titolo="{{ p.titolo }}" data-meta="{{ p.categoria }} {{ p.anno }}"
+         data-intro="{{ p.intro }}" data-ruolo="{{ p.ruolo }}">
+        <span class="riga-numero">{{ 100 + loop.index }}</span>
+        <span class="riga-titolo">{{ p.titolo }}</span>
+        <span class="riga-puntini" aria-hidden="true"></span>
+        <span class="riga-meta">{{ p.categoria }} {{ p.anno }}</span>
+      </a>
+      {%- endfor %}
+      <p class="indice-aiuto">{{ testi.compattaAiuto }}</p>
+    </div>
+
+    {%- set primo = progetti[0] %}
+    {%- if primo %}
+    {%- set img = primo.copertina.webpEvidenza %}
+    <div class="anteprima" style="--c: {{ primo.colore }}" aria-hidden="true">
+      <div class="televisore">
+        <span class="tilt-fisso">
+          <span class="tubo e-{{ effetti[primo.categoria] }}">
+            <span class="pic">
+              {%- for classe in ["base", "fx fx-ff", "fx fx-pa", "fx fx-pb", "fx fx-pc", "fx fx-ff2", "fx fx-na"] %}
+              <img class="{{ classe }}" src="{{ img.src }}" srcset="{{ img.srcset }}" sizes="(min-width: 900px) 45vw, 100vw" alt="" decoding="async">
+              {%- endfor %}
+            </span>
+            <span class="strato strato-pellicola"><i class="graffio ga"></i><i class="graffio gb"></i><i class="graffio gc"></i><i class="taglio"></i></span>
+            <span class="data-ora"></span>
+            <svg class="strato strato-trattini"><rect width="100%" height="100%" filter="url(#f-trattini)"/></svg>
+            <span class="vetro"></span>
+            <span class="anteprima-numero">P{{ 101 }}</span>
+            <span class="anteprima-meta">{{ primo.categoria }} {{ primo.anno }}</span>
+          </span>
+        </span>
+        <div class="televisore-sotto"><span>AT · colore 4:3</span><span><span class="spia"></span>{{ testi.compattaSegnale }}</span></div>
+      </div>
+      <div class="anteprima-testo">
+        <div class="anteprima-titolo"><span class="doppia">{{ primo.titolo }}</span></div>
+        <p class="anteprima-intro">{{ primo.intro }}</p>
+        <p class="anteprima-ruolo"{% if not primo.ruolo %} hidden{% endif %}>{{ testi.ruolo }}: <span>{{ primo.ruolo }}</span></p>
+      </div>
+    </div>
+    {%- endif %}
+  </div>
+
+  <div class="telecomando" style="--c: {{ progetti[0].colore if progetti[0] else 'var(--testo)' }}">
+    <span class="lcd" aria-live="polite">P101</span>
+    <div class="filtro" hidden>
+      <div class="filtro-tasti">
+        <button class="filtro-bottone tab" type="button" data-categoria="tutti" aria-pressed="true" style="--k: var(--testo)">{{ testi.filtroTutti }}<span class="tab-numero">{{ progetti.length }}</span></button>
+        {%- for c in categorieUsate %}
+        <button class="filtro-bottone tab" type="button" data-categoria="{{ c.slug }}" aria-pressed="false" style="--k: {{ c.colore }}">{{ c.nome }}<span class="tab-numero">{{ c.quanti }}</span></button>
+        {%- endfor %}
+      </div>
+      <span class="filtro-stato" aria-live="polite" hidden></span>
+    </div>
+    <a class="etichetta telecomando-apri" href="{{ progetti[0].url | url if progetti[0] else '/' }}" style="--b: var(--c)">{{ testi.apriProgetto }}</a>
+  </div>
+</div>
+
+<script type="module" src="{{ '/script/filtro.js' | url }}"></script>
+<script type="module" src="{{ '/script/compatta.js' | url }}"></script>

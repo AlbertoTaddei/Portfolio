@@ -1,4 +1,5 @@
 ---
+bozza: sì
 titolo: "[ESEMPIO] Cortometraggio"
 categoria: Film Making
 anno: 2025

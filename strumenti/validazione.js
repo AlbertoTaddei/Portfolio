@@ -5,7 +5,7 @@ import { nomeCartellaValido, suggerisciNome } from "./testo.js";
 
 export const CAMPI_PROGETTO = [
   "titolo", "categoria", "anno", "copertina", "intro", "evidenza",
-  "ordine", "software", "crediti", "contesto", "bozza",
+  "ordine", "software", "crediti", "ruolo", "contesto", "bozza",
 ];
 const OBBLIGATORI = ["titolo", "categoria", "anno", "copertina"];
 

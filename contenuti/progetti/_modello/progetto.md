@@ -13,6 +13,7 @@ evidenza: no                           # facoltativo: "sì" = casella grande e i
 ordine:                                # facoltativo: numero, più basso = prima
 software: Blender, DaVinci Resolve     # facoltativo: separati da virgole
 crediti: Regia — Nome · Fotografia — Nome   # facoltativo
+ruolo: Regia · Montaggio               # facoltativo: cosa hai fatto tu (compare nella home)
 contesto: Corso, università            # facoltativo
 bozza: no                              # facoltativo: "sì" = nascosto dal sito
 ---

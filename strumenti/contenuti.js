@@ -37,6 +37,9 @@ export function leggiDati(dir) {
   const testi = leggiJson(dir, "testi.json");
   const errori = validaImpostazioni(sito);
   if (errori.length) throw new ErroreContenuti(errori);
+  // Interruttori: "attivo": false nello showreel lo nasconde, "versioneCompatta": false toglie la pagina compatta.
+  if (sito.showreel && sito.showreel.attivo === false) delete sito.showreel;
+  sito.versioneCompatta = sito.versioneCompatta !== false;
   return { sito, testi };
 }
 
@@ -130,7 +133,10 @@ async function copertina(file, titolo, opzioni) {
   const [casella, evidenza, eagerCasella, eagerEvidenza] = await Promise.all([
     c(MISURE.casella, false), c(MISURE.evidenza, false), c(MISURE.casella, true), c(MISURE.evidenza, true),
   ]);
-  return { casella: casella.html, evidenza: evidenza.html, eagerCasella: eagerCasella.html, eagerEvidenza: eagerEvidenza.html, jpeg: casella.jpeg };
+  return {
+    casella: casella.html, evidenza: evidenza.html, eagerCasella: eagerCasella.html, eagerEvidenza: eagerEvidenza.html,
+    jpeg: casella.jpeg, webpCasella: casella.webp, webpEvidenza: evidenza.webp,
+  };
 }
 
 export async function caricaProgetti(dir, opzioni) {
@@ -190,6 +196,7 @@ export async function caricaProgetti(dir, opzioni) {
       intro,
       software: lista(dati.software),
       crediti: testo(dati.crediti),
+      ruolo: testo(dati.ruolo),
       contesto: testo(dati.contesto),
       corpoHtml: await corpoInHtml(corpo, { cartella: percorso, titolo, testi, opzioni }),
       copertina: await copertina(join(percorso, String(dati.copertina)), titolo, opzioni),

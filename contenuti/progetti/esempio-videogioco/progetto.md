@@ -1,4 +1,5 @@
 ---
+bozza: sì
 titolo: "[ESEMPIO] Videogioco"
 categoria: Videogames
 anno: 2023

@@ -1,0 +1,31 @@
+{#- Un monitor a tubo catodico con la copertina del progetto.
+    effetto: found-footage | pixel | fuori-fuoco | nastro (da impostazioni.json, per categoria).
+    Gli strati in più hanno lo stesso src/srcset dell'immagine principale: il file si scarica una volta sola. -#}
+{% macro monitor(p, img, effetto, eager, inclinazione) %}
+{%- set carica = "eager" if eager else "lazy" -%}
+<span class="tilt" data-m="{{ inclinazione }}">
+  <span class="tubo e-{{ effetto }}">
+    <span class="pic">
+      <img class="base" src="{{ img.src }}" srcset="{{ img.srcset }}" sizes="{{ img.sizes }}" alt="" loading="{{ carica }}" decoding="async">
+      {%- if effetto == "found-footage" %}
+      <img class="fx fx-ff" src="{{ img.src }}" srcset="{{ img.srcset }}" sizes="{{ img.sizes }}" alt="" loading="{{ carica }}" decoding="async">
+      {%- elif effetto == "pixel" %}
+      <img class="fx fx-pa" src="{{ img.src }}" srcset="{{ img.srcset }}" sizes="{{ img.sizes }}" alt="" loading="{{ carica }}" decoding="async">
+      <img class="fx fx-pb" src="{{ img.src }}" srcset="{{ img.srcset }}" sizes="{{ img.sizes }}" alt="" loading="{{ carica }}" decoding="async">
+      <img class="fx fx-pc" src="{{ img.src }}" srcset="{{ img.srcset }}" sizes="{{ img.sizes }}" alt="" loading="{{ carica }}" decoding="async">
+      {%- elif effetto == "fuori-fuoco" %}
+      <img class="fx fx-ff2" src="{{ img.src }}" srcset="{{ img.srcset }}" sizes="{{ img.sizes }}" alt="" loading="{{ carica }}" decoding="async">
+      {%- else %}
+      <img class="fx fx-na" src="{{ img.src }}" srcset="{{ img.srcset }}" sizes="{{ img.sizes }}" alt="" loading="{{ carica }}" decoding="async">
+      {%- endif %}
+    </span>
+    {%- if effetto == "found-footage" %}
+    <span class="strato strato-pellicola" aria-hidden="true"><i class="graffio ga"></i><i class="graffio gb"></i><i class="graffio gc"></i><i class="taglio"></i></span>
+    <span class="data-ora" aria-hidden="true"></span>
+    {%- elif effetto not in ["pixel", "fuori-fuoco"] %}
+    <svg class="strato strato-trattini" aria-hidden="true"><rect width="100%" height="100%" filter="url(#f-trattini)"/></svg>
+    {%- endif %}
+    <span class="vetro" aria-hidden="true"></span>
+  </span>
+</span>
+{%- endmacro %}

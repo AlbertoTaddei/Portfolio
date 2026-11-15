@@ -30,5 +30,12 @@ export async function preparaImmagine(percorso, { alt, misure, eager = false, pr
     decoding: "async",
   });
   const jpeg = metadati.jpeg[metadati.jpeg.length - 1].url;
-  return { html, jpeg };
+  // Versione WebP "nuda" (src + srcset): serve agli strati degli effetti sui monitor,
+  // che devono caricare lo stesso file dell'immagine principale.
+  const webp = {
+    src: metadati.webp[Math.min(1, metadati.webp.length - 1)].url,
+    srcset: metadati.webp.map((v) => v.srcset).join(", "),
+    sizes: misure,
+  };
+  return { html, jpeg, webp };
 }

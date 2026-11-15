@@ -14,9 +14,52 @@ async function copiaEsempio() {
   return dir;
 }
 
-test("la costruzione produce la home", async () => {
-  const out = await costruisci({ contenuti: "contenuti" });
+test("la costruzione produce la home (showreel e versione compatta accesi)", async () => {
+  const dir = await mkdtemp(join(tmpdir(), "contenuti-"));
+  await cp("contenuti", dir, { recursive: true });
+  const imp = JSON.parse(readFileSync(join(dir, "impostazioni.json"), "utf8"));
+  imp.versioneCompatta = true;
+  imp.showreel = { ...imp.showreel, attivo: true };
+  await writeFile(join(dir, "impostazioni.json"), JSON.stringify(imp));
+  const out = await costruisci({ contenuti: dir });
   assert.ok(existsSync(join(out, "index.html")));
+  const home = leggi(out, "index.html");
+  // Showreel: link da menu e apertura, lettore a tutto schermo, file copiati nel sito.
+  assert.match(home, /id="showreel"/);
+  assert.match(home, /data-showreel/);
+  assert.ok(existsSync(join(out, "media/showreel.mp4")));
+  // Versione compatta: una riga dell'indice per progetto, con i dati per l'anteprima.
+  const compatta = leggi(out, "compatta/index.html");
+  assert.match(compatta, /class="riga riga--scelta"/);
+  assert.match(compatta, /data-effetto="(found-footage|pixel|fuori-fuoco|nastro)"/);
+  assert.match(home, /href="\/compatta\/"/);
+  // Tutti i progetti finiscono anche nella griglia, con il filtro dopo quelli in evidenza.
+  assert.ok(home.indexOf("elenco-evidenza") < home.indexOf('class="filtro"'));
+  assert.equal((home.match(/<a class="casella hit"/g) || []).length, (home.match(/class="riga[ "]/g) || []).length || (compatta.match(/class="riga[ "]/g) || []).length);
+  assert.match(home, /class="casella-ruolo"/);
+});
+
+test("con gli interruttori spenti niente showreel e niente versione compatta", async () => {
+  const dir = await mkdtemp(join(tmpdir(), "contenuti-"));
+  await cp("contenuti", dir, { recursive: true });
+  const imp = JSON.parse(readFileSync(join(dir, "impostazioni.json"), "utf8"));
+  imp.versioneCompatta = false;
+  imp.showreel = { ...imp.showreel, attivo: false };
+  await writeFile(join(dir, "impostazioni.json"), JSON.stringify(imp));
+  const out = await costruisci({ contenuti: dir });
+  const home = leggi(out, "index.html");
+  assert.doesNotMatch(home, /id="showreel"|data-showreel/);
+  assert.doesNotMatch(home, /\/compatta\//);
+  assert.ok(!existsSync(join(out, "compatta/index.html")));
+});
+
+test("senza showreel e senza video di apertura la home funziona lo stesso", async () => {
+  const out = await costruisci({ contenuti: "test/esempio" });
+  const home = leggi(out, "index.html");
+  assert.doesNotMatch(home, /id="showreel"/);
+  assert.match(home, /class="barre"/);
+  // Ogni monitor ha l'effetto della sua categoria.
+  assert.match(home, /class="tubo e-(found-footage|pixel|fuori-fuoco|nastro)"/);
 });
 
 test("pagine generate dai contenuti di prova", async () => {
@@ -38,7 +81,9 @@ test("pagine generate dai contenuti di prova", async () => {
   assert.match(alfa, /<h1[^>]*>Alfa<\/h1>/);
   assert.match(alfa, /youtube-nocookie/);
   assert.match(alfa, /<title>Alfa — Nome Cognome<\/title>/);
-  assert.match(alfa, /class="vicini"[\s\S]*Beta/);
+  // A fine pagina c'è il prossimo progetto in grande ("a seguire") e il numero di pagina da Televideo.
+  assert.match(alfa, /class="seguire hit"[\s\S]*Beta/);
+  assert.match(home, /id="pagine">\{"100":"\/"/);
 
   const about = leggi(out, "about/index.html");
   assert.match(about, /rel="noopener"/);

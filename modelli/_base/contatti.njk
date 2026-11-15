@@ -1,0 +1,10 @@
+{#- Contatti: etichette adesive con email, LinkedIn e curriculum. -#}
+<div class="contatti">
+  <p class="contatti-frase">{{ testi.contattiFrase }}</p>
+  <div class="fila-bottoni">
+    <a class="etichetta" href="mailto:{{ sito.email }}" style="--b: var(--giallo)">{{ sito.email }}</a>
+    <button class="tasto copia" type="button" hidden data-copia="{{ sito.email }}" data-fatto="{{ testi.copiato or 'Copiato' }}">{{ testi.copiaEmail or 'Copia indirizzo' }}</button>
+    {%- if sito.linkedin %}<a class="etichetta etichetta--dx" href="{{ sito.linkedin }}" target="_blank" rel="noopener" style="--b: var(--azzurro)">LinkedIn ↗</a>{% endif %}
+    {%- if sito.curriculum %}<a class="etichetta" href="{{ sito.curriculum }}" target="_blank" rel="noopener" style="--b: var(--verde)">{{ testi.curriculum }}</a>{% endif %}
+  </div>
+</div>

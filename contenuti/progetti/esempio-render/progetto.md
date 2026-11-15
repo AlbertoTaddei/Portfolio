@@ -1,4 +1,5 @@
 ---
+bozza: sì
 titolo: "[ESEMPIO] Render"
 categoria: Renders
 anno: 2024

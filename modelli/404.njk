@@ -2,8 +2,43 @@
 layout: base.njk
 permalink: 404.html
 ---
-{#- Pagina mostrata per gli indirizzi che non esistono. -#}
+{#- Pagina mostrata per gli indirizzi che non esistono: il monoscopio (schermata di prova della TV). -#}
 <div class="errore">
+  <div class="tubo errore-tubo">
+    <svg class="monoscopio" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <rect width="400" height="300" fill="#7d7d84"/>
+      {#- griglia -#}
+      <g stroke="#e9e9ee" stroke-width="1.5" opacity=".9">
+        {%- for x in range(0, 401, 25) %}<line x1="{{ x }}" y1="0" x2="{{ x }}" y2="300"/>{% endfor %}
+        {%- for y in range(0, 301, 25) %}<line x1="0" y1="{{ y }}" x2="400" y2="{{ y }}"/>{% endfor %}
+      </g>
+      {#- cerchi e croce centrale -#}
+      <circle cx="200" cy="150" r="128" fill="none" stroke="#111" stroke-width="5"/>
+      <circle cx="200" cy="150" r="128" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="6 6"/>
+      <rect x="86" y="100" width="228" height="100" fill="#111"/>
+      <g stroke="#fff" stroke-width="2"><line x1="200" y1="40" x2="200" y2="260"/><line x1="60" y1="150" x2="340" y2="150"/></g>
+      {#- scala dei grigi -#}
+      <g>
+        {%- for i in range(0, 8) %}<rect x="{{ 92 + i * 27 }}" y="108" width="27" height="22" fill="hsl(0 0% {{ i * 14 }}%)"/>{% endfor %}
+      </g>
+      {#- barre colore -#}
+      <g>
+        <rect x="92" y="170" width="31" height="22" fill="#f4f4f0"/><rect x="123" y="170" width="31" height="22" fill="#facc15"/><rect x="154" y="170" width="31" height="22" fill="#38bdf8"/><rect x="185" y="170" width="31" height="22" fill="#4ade80"/><rect x="216" y="170" width="31" height="22" fill="#d946ef"/><rect x="247" y="170" width="31" height="22" fill="#ef4444"/><rect x="278" y="170" width="30" height="22" fill="#1e3fd6"/>
+      </g>
+      {#- angoli: quadrati bianchi e neri -#}
+      <g><rect x="0" y="0" width="50" height="50" fill="#111"/><rect x="350" y="0" width="50" height="50" fill="#f4f4f0"/><rect x="0" y="250" width="50" height="50" fill="#f4f4f0"/><rect x="350" y="250" width="50" height="50" fill="#111"/></g>
+      {#- frequenze: righe sempre più fitte ai lati -#}
+      <g fill="#111">
+        {%- for i in range(0, 10) %}<rect x="{{ 62 + i * 2.2 * (i + 1) / 2 }}" y="215" width="1.2" height="30"/>{% endfor %}
+        {%- for i in range(0, 10) %}<rect x="{{ 338 - i * 2.2 * (i + 1) / 2 }}" y="215" width="1.2" height="30"/>{% endfor %}
+      </g>
+      <text x="200" y="148" fill="#f4f4f0" font-family="VT323, monospace" font-size="34" text-anchor="middle">404</text>
+    </svg>
+    <span class="traccia traccia--2" aria-hidden="true"></span>
+    <span class="vetro" aria-hidden="true"></span>
+  </div>
+  <p class="errore-sigla">{{ testi.erroreSigla }}</p>
   <h1>{{ testi.erroreTitolo }}</h1>
-  <a class="torna" href="{{ '/' | url }}">{{ testi.erroreLink }}</a>
+  <p class="errore-frase">{{ testi.erroreFrase }}</p>
+  <a class="etichetta" href="{{ '/' | url }}">{{ testi.erroreLink }}</a>
 </div>
