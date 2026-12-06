@@ -8,4 +8,4 @@ Sono uno studente magistrale in Ingegneria del cinema e dei mezzi di comunicazio
 
 Mi muovo tra sceneggiatura, modellazione 3D e progetti interattivi: storytelling, worldbuilding e game design sono il filo che li tiene insieme.
 
-[DA COMPLETARE: cosa cerchi — collaborazioni, tirocini, lavori su commissione.]
+<!-- DA COMPLETARE: cosa cerchi — collaborazioni, tirocini, lavori su commissione. -->
