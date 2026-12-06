@@ -85,6 +85,10 @@ test("pagine generate dai contenuti di prova", async () => {
   assert.match(alfa, /class="seguire hit"[\s\S]*Beta/);
   assert.match(home, /id="pagine">\{"100":"\/"/);
 
+  // "breve: sì" → scheda breve; senza, pagina normale.
+  assert.doesNotMatch(alfa, /progetto--breve/);
+  assert.match(leggi(out, "progetti/beta/index.html"), /class="progetto progetto--breve"/);
+
   const about = leggi(out, "about/index.html");
   assert.match(about, /rel="noopener"/);
   assert.match(about, /mailto:nome@esempio\.it/);

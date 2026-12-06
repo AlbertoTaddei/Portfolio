@@ -9,6 +9,7 @@ software: Blender, Substance Painter
 crediti: Modellazione di parte degli oggetti — Alberto Taddei
 # DA COMPLETARE nei crediti: resto del gruppo
 contesto: Computer Grafica, Politecnico di Torino (2022–2023)
+breve: sì
 ---
 Tra gli oggetti che ho modellato ci sono un distributore automatico in stile cartoon, la moto di Akira e la spada di The Witcher.
 

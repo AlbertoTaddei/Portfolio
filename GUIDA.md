@@ -47,6 +47,7 @@ Puoi aprire e modificare i file con qualsiasi editor di testo. Il Blocco note va
 | `crediti` | no | testo libero: `Regia — Alberto · Fotografia — Nome` |
 | `ruolo` | no | cosa hai fatto tu, es. `Regia · Montaggio`: compare nella home sotto i progetti in evidenza e nella scheda |
 | `contesto` | no | es. il corso o l'università |
+| `breve` | no | `sì` = scheda breve: copertina e intro affiancate, poche righe sotto. Per i progetti minori |
 | `bozza` | no | `sì` = il progetto resta nascosto finché non è pronto |
 
    Le righe che iniziano con `#` sono solo note: puoi cancellarle.

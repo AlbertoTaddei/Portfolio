@@ -8,8 +8,9 @@ intro: Un'esperienza interattiva per valorizzare il quartiere Aurora di Torino, 
 crediti: Sceneggiatura e montaggio — Alberto Taddei
 # DA COMPLETARE nei crediti: resto del gruppo
 contesto: Interactive Media, Politecnico di Torino
+breve: sì
 ---
-<!-- DA COMPLETARE: cosa vedeva e faceva il visitatore, dove era installata l'esperienza, come avete ottenuto l'effetto VHS. -->
+<!-- DA COMPLETARE (scheda breve, basta una riga): cosa vedeva e faceva il visitatore, oppure come avete ottenuto l'effetto VHS. -->
 
 ## Dietro le quinte
 

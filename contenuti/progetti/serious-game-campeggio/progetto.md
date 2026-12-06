@@ -9,5 +9,6 @@ software: Unity (C#), Blender
 crediti: Modellazione 3D, game design e direzione — Alberto Taddei
 # DA COMPLETARE nei crediti: resto del gruppo
 contesto: Realtà Virtuale, Politecnico di Torino — in corso
+breve: sì
 ---
-<!-- DA COMPLETARE: cosa impara o prova l'utente, una meccanica che ti piace, a che punto è il progetto. -->
+<!-- DA COMPLETARE (scheda breve, basta una riga): una meccanica che ti piace e a che punto è il progetto. Aggiungi uno screenshot se ce l'hai. -->

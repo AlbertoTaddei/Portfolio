@@ -9,10 +9,11 @@ evidenza: no
 crediti: Direzione transmediale, sceneggiatura ed enigmi — Alberto Taddei
 # DA COMPLETARE nei crediti: resto del gruppo
 contesto: Transmedia, Politecnico di Torino (2022–2023)
+breve: sì
 ---
 I giocatori dovevano risolvere una serie di enigmi a tema per svelare i misteri dietro la centrale nucleare di Bushehr, muovendosi tra media diversi: social, YouTube, un finto desktop, foto, video, testi e audio.
 
-<!-- DA COMPLETARE (sezione "Come funzionava"): come entrava il giocatore nella storia, un esempio di enigma, come si passava da un medium all'altro. -->
+<!-- DA COMPLETARE (scheda breve, una o due righe): un esempio concreto di enigma o di passaggio da un medium all'altro. -->
 
 ## Materiali
 
