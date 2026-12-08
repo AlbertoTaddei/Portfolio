@@ -28,4 +28,5 @@ Per guidare il giocatore senza indicazioni a schermo abbiamo usato una gerarchia
 
 Le difficoltà principali: trovare uno stile artistico coerente, parallelizzare il lavoro e allinearsi sulla visione del gioco nel suo complesso.
 
-<!-- LINK DA INSERIRE: post mortem (vedi LINK-DA-CARICARE.md) -->
+<!-- LINK DA INSERIRE: nella riga sotto cancella i segni di commento (all'inizio e alla fine) e metti al posto di INCOLLA-QUI il link Canva di sola visualizzazione (finisce con /view). Vedi LINK-DA-CARICARE.md -->
+<!-- [Leggi il post mortem su Canva](INCOLLA-QUI) -->

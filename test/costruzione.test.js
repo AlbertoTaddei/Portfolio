@@ -51,6 +51,24 @@ test("con gli interruttori spenti niente showreel e niente versione compatta", a
   assert.doesNotMatch(home, /id="showreel"|data-showreel/);
   assert.doesNotMatch(home, /\/compatta\//);
   assert.ok(!existsSync(join(out, "compatta/index.html")));
+  // Lo showreel spento non viene pubblicato; il video di apertura sì, con il pulsante Pausa.
+  assert.ok(!existsSync(join(out, "media/showreel.mp4")));
+  assert.ok(existsSync(join(out, "media/apertura.mp4")));
+  assert.match(home, /class="apertura-pausa"/);
+});
+
+test("sitemap, indirizzo canonico e anteprima social con l'indirizzo pubblico", async () => {
+  const out = await costruisci({ contenuti: "test/esempio", prefisso: "/Portfolio/", sitoUrl: "https://nome.github.io/Portfolio" });
+  const mappa = leggi(out, "sitemap.xml");
+  assert.match(mappa, /^<\?xml/);
+  assert.match(mappa, /<loc>https:\/\/nome\.github\.io\/Portfolio\/progetti\/alfa\/<\/loc>/);
+  assert.doesNotMatch(mappa, /gamma/);
+  assert.match(leggi(out, "robots.txt"), /Sitemap: https:\/\/nome\.github\.io\/Portfolio\/sitemap\.xml/);
+  const alfa = leggi(out, "progetti/alfa/index.html");
+  assert.match(alfa, /<link rel="canonical" href="https:\/\/nome\.github\.io\/Portfolio\/progetti\/alfa\/">/);
+  assert.match(alfa, /<meta property="og:image" content="https:\/\/nome\.github\.io\/Portfolio\/img\//);
+  assert.match(alfa, /rel="icon"/);
+  assert.doesNotMatch(leggi(out, "404.html"), /rel="canonical"/);
 });
 
 test("senza showreel e senza video di apertura la home funziona lo stesso", async () => {

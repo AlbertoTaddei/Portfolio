@@ -7,6 +7,20 @@ Le note `<!-- … -->` e le righe che iniziano con `#` non si vedono sul sito: c
 Regola generale: scrivi come parleresti a un collega. Un fatto concreto (una scelta, un errore,
 un numero) vale più di tre aggettivi. Evita le liste di tre cose e i trattini lunghi `—`.
 
+**Dove si vede cosa:** nelle immagini in [`docs/guida-testi/`](docs/guida-testi/) ogni riquadro rosa dice
+in quale file e in quale campo si cambia quel testo. ★ = da completare o riscrivere.
+
+| Immagine | Pagina |
+|---|---|
+| [1-home-apertura](docs/guida-testi/1-home-apertura.jpg) | Home, prima schermata |
+| [2-home-progetti](docs/guida-testi/2-home-progetti.jpg) | Home, progetti in evidenza |
+| [3-home-chi-sono-contatti](docs/guida-testi/3-home-chi-sono-contatti.jpg) | Home, "Chi sono" |
+| [4-progetto-lungo-kima](docs/guida-testi/4-progetto-lungo-kima.jpg) | Pagina progetto lunga |
+| [5-progetto-breve-vhs](docs/guida-testi/5-progetto-breve-vhs.jpg) | Scheda breve (`breve: sì`) |
+
+I nomi dei file sono abbreviati: `testi.json`, `impostazioni.json` e `about.md` stanno in `contenuti/`;
+`progetto.md` sta in `contenuti/progetti/<nome-progetto>/`.
+
 ---
 
 ## 1. Frasi della home e di "Chi sono" (le più viste)
@@ -30,6 +44,7 @@ Le pagine con `breve: sì` sono **schede brevi**: bastano una o due righe e un'i
 | `serious-game-campeggio` | breve | Una riga su una meccanica e a che punto è; il resto del gruppo; una copertina vera (anche uno screenshot da Unity) |
 | `stanza-del-viaggiatore` | breve | I render della moto e della spada; il resto del gruppo |
 | `narrativa` | breve | Una copertina vera |
+| Kima, Luna, Trash it up, Suono in Blender, Mademoiselle Lenormand | lungo | Il link Canva `/view`: vedi [LINK-DA-CARICARE.md](LINK-DA-CARICARE.md) |
 | `videogioco-post-mortem` (Kima) | lungo | Controlla che le sezioni "Il movimento" e "Il level design" (prese dal pitch *Ray Runaway*) corrispondano al gioco finito |
 
 **Copertine segnaposto** (rettangolo colorato con il titolo): `la-voie-en-rouge`, `fenice-citoplasmatica`,
