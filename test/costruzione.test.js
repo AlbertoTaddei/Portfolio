@@ -51,6 +51,24 @@ test("con gli interruttori spenti niente showreel e niente versione compatta", a
   assert.doesNotMatch(home, /id="showreel"|data-showreel/);
   assert.doesNotMatch(home, /\/compatta\//);
   assert.ok(!existsSync(join(out, "compatta/index.html")));
+  // Lo showreel spento non viene pubblicato; il video di apertura sì, con il pulsante Pausa.
+  assert.ok(!existsSync(join(out, "media/showreel.mp4")));
+  assert.ok(existsSync(join(out, "media/apertura.mp4")));
+  assert.match(home, /class="apertura-pausa"/);
+});
+
+test("sitemap, indirizzo canonico e anteprima social con l'indirizzo pubblico", async () => {
+  const out = await costruisci({ contenuti: "test/esempio", prefisso: "/Portfolio/", sitoUrl: "https://nome.github.io/Portfolio" });
+  const mappa = leggi(out, "sitemap.xml");
+  assert.match(mappa, /^<\?xml/);
+  assert.match(mappa, /<loc>https:\/\/nome\.github\.io\/Portfolio\/progetti\/alfa\/<\/loc>/);
+  assert.doesNotMatch(mappa, /gamma/);
+  assert.match(leggi(out, "robots.txt"), /Sitemap: https:\/\/nome\.github\.io\/Portfolio\/sitemap\.xml/);
+  const alfa = leggi(out, "progetti/alfa/index.html");
+  assert.match(alfa, /<link rel="canonical" href="https:\/\/nome\.github\.io\/Portfolio\/progetti\/alfa\/">/);
+  assert.match(alfa, /<meta property="og:image" content="https:\/\/nome\.github\.io\/Portfolio\/img\//);
+  assert.match(alfa, /rel="icon"/);
+  assert.doesNotMatch(leggi(out, "404.html"), /rel="canonical"/);
 });
 
 test("senza showreel e senza video di apertura la home funziona lo stesso", async () => {
@@ -84,6 +102,10 @@ test("pagine generate dai contenuti di prova", async () => {
   // A fine pagina c'è il prossimo progetto in grande ("a seguire") e il numero di pagina da Televideo.
   assert.match(alfa, /class="seguire hit"[\s\S]*Beta/);
   assert.match(home, /id="pagine">\{"100":"\/"/);
+
+  // "breve: sì" → scheda breve; senza, pagina normale.
+  assert.doesNotMatch(alfa, /progetto--breve/);
+  assert.match(leggi(out, "progetti/beta/index.html"), /class="progetto progetto--breve"/);
 
   const about = leggi(out, "about/index.html");
   assert.match(about, /rel="noopener"/);

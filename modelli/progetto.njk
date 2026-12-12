@@ -12,7 +12,7 @@ permalink: "progetti/{{ p.cartella }}/"
 {%- set prossimo = progetti[pagination.pageNumber + 1] %}
 <a class="torna" href="{{ '/#progetti' | url }}">{{ testi.tornaAiProgetti }}</a>
 
-<article class="progetto" style="--c: {{ p.colore }}">
+<article class="progetto{% if p.breve %} progetto--breve{% endif %}" style="--c: {{ p.colore }}">
   <header class="intestazione">
     <p class="meta-categoria"><span class="meta">P{{ 101 + pagination.pageNumber }} · {{ p.categoria }} · {{ p.anno }}</span></p>
     <h1>{{ p.titolo }}</h1>
@@ -29,9 +29,11 @@ permalink: "progetti/{{ p.cartella }}/"
     {%- endif %}
   </header>
   <div class="tubo progetto-copertina">{{ p.copertina.eagerEvidenza | safe }}<span class="vetro" aria-hidden="true"></span></div>
+  {%- if p.corpoHtml | trim %}
   <div class="corpo">
     {{ p.corpoHtml | safe }}
   </div>
+  {%- endif %}
 </article>
 
 {%- if prossimo %}

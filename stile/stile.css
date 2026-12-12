@@ -287,6 +287,15 @@ h1, h2, h3 { font-weight: 400; line-height: 1; margin: 0; }
   animation: dondola 5s ease-in-out infinite;
 }
 .apertura-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.apertura-pausa {
+  /* sotto la scritta PLAY, sopra al testo dell'apertura */
+  position: absolute; left: var(--margine); top: 76px; z-index: 8;
+  min-height: 44px; padding: 0 14px;
+  font: inherit; font-size: 1.25rem; text-transform: uppercase;
+  color: var(--testo); background: rgba(5, 5, 7, .6); border: 2px solid var(--bordo); cursor: pointer;
+}
+.apertura-pausa[aria-pressed="true"] { border-color: var(--giallo); }
+.apertura--ferma *, .apertura--ferma { animation-play-state: paused !important; }
 .traccia {
   position: absolute;
   left: 0;
@@ -629,6 +638,22 @@ h1, h2, h3 { font-weight: 400; line-height: 1; margin: 0; }
 
 .progetto-copertina { max-width: var(--colonna-media); margin: 48px auto 0; aspect-ratio: 16 / 9; }
 .progetto-copertina picture, .progetto-copertina img { width: 100%; height: 100%; object-fit: cover; }
+
+/* Scheda breve ("breve: sì"): copertina e testo affiancati, niente pagina lunga */
+.progetto--breve { max-width: var(--colonna-media); margin: clamp(32px, 6vw, 72px) auto 0; display: grid; gap: 32px; }
+.progetto--breve .intestazione { margin: 0; }
+.progetto--breve .intestazione h1 { font-size: clamp(2.25rem, 5vw, 3.75rem); }
+.progetto--breve .progetto-copertina { margin: 0; }
+.progetto--breve .corpo { margin: 0; }
+.progetto--breve .corpo > * { margin-left: 0; }
+.progetto--breve .corpo > h2 { margin-top: 32px; font-size: 1.875rem; }
+.progetto--breve .corpo > :first-child { margin-top: 0; }
+@media (min-width: 900px) {
+  .progetto--breve { grid-template-columns: 1.25fr 1fr; align-items: start; }
+  .progetto--breve .progetto-copertina { grid-column: 1; grid-row: 1; }
+  .progetto--breve .intestazione { grid-column: 2; grid-row: 1; }
+  .progetto--breve .corpo { grid-column: 1 / -1; }
+}
 
 /* Corpo: il testo sta in una colonna stretta, immagini e video sono più larghi */
 .corpo {
@@ -982,6 +1007,11 @@ body:has(.compatta) .piede { margin-top: 0; }
   .data-ora { font-size: 0.75rem; }
   .barra-nome { font-size: 1.5rem; }
   .barra-menu { gap: 0 14px; }
+  /* Barra compatta: nome e menu su una riga, del suono resta solo la spia. */
+  .barra-dentro { min-height: 52px; gap: 0 16px; }
+  .barra .voce { min-height: 40px; }
+  .suono { padding: 0 10px; }
+  .suono-scritta { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .vcr-osd { font-size: 1.5rem; }
   .compatta-colonne { grid-template-columns: minmax(0, 1fr); }
   .anteprima, .solo-largo, .riga-meta, .riga-puntini, .indice-aiuto { display: none; }

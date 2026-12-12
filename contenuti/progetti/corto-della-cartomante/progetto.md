@@ -69,3 +69,6 @@ Alcuni dettagli del personaggio sono disegnati a mano. Per non ridisegnarli a og
 ## Il mio lavoro
 
 Ho lavorato come art director e environment artist, e mi sono occupato della parte tecnica, in particolare degli shader. Le illustrazioni dei tarocchi e il character design sono opera di Gaia Campisi.
+
+<!-- LINK DA INSERIRE: nella riga sotto cancella i segni di commento (all'inizio e alla fine) e metti al posto di INCOLLA-QUI il link Canva di sola visualizzazione (finisce con /view). Vedi LINK-DA-CARICARE.md -->
+<!-- [Guarda la presentazione del corto su Canva](INCOLLA-QUI) -->

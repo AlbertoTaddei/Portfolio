@@ -294,6 +294,23 @@ if (frase?.dataset.frasi) {
 // Con "riduci movimento" il video dell'apertura resta fermo sul primo fotogramma.
 if (calmo && sottofondo.video) { sottofondo.video.removeAttribute("autoplay"); sottofondo.video.pause(); }
 
+// Pulsante Pausa dell'apertura: ferma video e disturbi (chi vuole leggere senza movimento).
+const pausaApertura = document.querySelector(".apertura-pausa");
+function segnaPausa(ferma) {
+  sottofondo.fermo = ferma;
+  pausaApertura.setAttribute("aria-pressed", String(ferma));
+  pausaApertura.textContent = ferma ? pausaApertura.dataset.riprendi : pausaApertura.dataset.pausa;
+  document.querySelector(".apertura")?.classList.toggle("apertura--ferma", ferma);
+}
+if (pausaApertura && sottofondo.video) {
+  if (calmo) segnaPausa(true);
+  pausaApertura.addEventListener("click", () => {
+    const ferma = !sottofondo.fermo;
+    segnaPausa(ferma);
+    if (ferma) sottofondo.video.pause(); else sottofondo.video.play().catch(() => {});
+  });
+}
+
 
 /* 6. Showreel: videoregistratore a tutto schermo --------------------------- */
 
@@ -334,7 +351,7 @@ if (vcr && typeof vcr.showModal === "function") {
     video.pause();
     effetto("spegni");
     sottofondo.zitto = false; volumeSottofondo();
-    if (!calmo) sottofondo.video?.play().catch(() => {});
+    if (!calmo && !sottofondo.fermo) sottofondo.video?.play().catch(() => {});
     if (location.hash === "#showreel") history.replaceState(null, "", location.pathname + location.search);
   });
   // Clic fuori dal lettore (sullo sfondo scuro) = chiudi.

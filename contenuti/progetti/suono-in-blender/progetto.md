@@ -17,3 +17,6 @@ Abbiamo ricreato in Blender la pianta usata per l'esercitazione di Odeon, rispet
 ## Odeon contro AuVi
 
 Odeon resta lo standard professionale per accuratezza e completezza, con tutti i parametri ISO 3382 (EDT, C50, T30…). AuVi è open source, più accessibile e integrato direttamente in Blender: utile per la didattica e per i prototipi rapidi, anche se tende a forme semplici e ha una libreria di materiali limitata.
+
+<!-- LINK DA INSERIRE: nella riga sotto cancella i segni di commento (all'inizio e alla fine) e metti al posto di INCOLLA-QUI il link Canva di sola visualizzazione (finisce con /view). Vedi LINK-DA-CARICARE.md -->
+<!-- [Guarda la presentazione completa su Canva](INCOLLA-QUI) -->

@@ -47,6 +47,7 @@ Puoi aprire e modificare i file con qualsiasi editor di testo. Il Blocco note va
 | `crediti` | no | testo libero: `Regia — Alberto · Fotografia — Nome` |
 | `ruolo` | no | cosa hai fatto tu, es. `Regia · Montaggio`: compare nella home sotto i progetti in evidenza e nella scheda |
 | `contesto` | no | es. il corso o l'università |
+| `breve` | no | `sì` = scheda breve: copertina e intro affiancate, poche righe sotto. Per i progetti minori |
 | `bozza` | no | `sì` = il progetto resta nascosto finché non è pronto |
 
    Le righe che iniziano con `#` sono solo note: puoi cancellarle.
@@ -158,6 +159,8 @@ Il sito vive su **GitHub Pages**: ogni volta che carichi le modifiche sul ramo `
 2. **Push origin**.
 3. Su github.com, scheda **Actions**: dopo un paio di minuti compare una spunta verde ✓. Il sito è aggiornato.
 
+**Google e anteprime social**: il sito crea da solo `sitemap.xml` (l'elenco delle pagine), l'indirizzo canonico e l'immagine di anteprima per LinkedIn e WhatsApp (la copertina del progetto o, per la home, `apertura.jpg`). Per farti trovare prima su Google: [Search Console](https://search.google.com/search-console) → aggiungi l'indirizzo del sito → *Sitemap* → scrivi `sitemap.xml`.
+
 **Dominio personalizzato** (es. `albertonome.it`): compralo da un registrar, poi su GitHub **Settings → Pages → Custom domain** e segui le istruzioni per i record DNS. Non serve nessun file `CNAME`: il dominio si imposta solo lì. Dopo averlo impostato, ripubblica (Actions → Re-run all jobs): il sito si adatta da solo al nuovo indirizzo.
 
 ---
@@ -215,6 +218,8 @@ Gli **avvisi** (`Avviso: …`) non bloccano niente: ti segnalano possibili error
 
 - Lo showreel si apre a tutto schermo dal bottone in apertura e dalla voce **► Showreel** del menu; l'indirizzo `…/#showreel` lo apre direttamente (comodo da mandare).
 - Il video di apertura è un loop breve e leggero (10–15 secondi, 960 px, pochi MB). Il suo audio si sente solo con **Suono acceso**, passato attraverso un "vecchio nastro".
+- Si pubblicano solo i video che il sito usa: con `"attivo": false` lo showreel resta sul tuo PC ma non va online (ora sono 20 MB risparmiati). Per un video lungo conviene comunque YouTube o Vimeo.
+- Sull'apertura c'è il pulsante **❚❚ Pausa**, che ferma video e disturbi (serve per l'accessibilità). Le sue scritte sono `pausaApertura` e `riprendiApertura` in `testi.json`.
 - Per cambiarli basta sostituire i file con lo stesso nome. Usa MP4 H.264 (non HEVC/H.265: Firefox e molti browser non lo riproducono). Se togli `showreel` o `apertura` dal file, il sito li nasconde da solo.
 - **Interruttori** (in `impostazioni.json`): `"attivo": false` dentro `showreel` nasconde lo showreel (bottone, menu e lettore) senza cancellare niente; `"versioneCompatta": false` toglie la pagina compatta e i suoi link. Per riaccenderli scrivi `true`.
 
