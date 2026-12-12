@@ -1,6 +1,6 @@
 ---
 sottotitolo: Ingegneria del cinema e dei mezzi di comunicazione · Politecnico di Torino
-foto:
+foto: foto.jpg
 frase: Risolvo problemi: è quello che mi piace fare.
 software: Blender, Substance Painter, Premiere Pro, Procreate, Unity (C#), Figma, Python, React, HTML
 ---

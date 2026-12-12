@@ -30,7 +30,7 @@ I nomi dei file sono abbreviati: `testi.json`, `impostazioni.json` e `about.md` 
 | `contenuti/testi.json` | `"aperturaTesto"` | È la frase grande della home. Ora: *"…storytelling, worldbuilding e game design sono il filo che li tiene insieme"*: suona generica. Scrivi cosa fai, in concreto: es. "Scrivo storie e poi costruisco i mondi in cui succedono: in Blender, in Unity o su carta." |
 | `contenuti/about.md` | `frase:` | Ora: *"Risolvo problemi: è quello che mi piace fare."*: è un motto da CV. Meglio una frase solo tua, anche ironica. |
 | `contenuti/about.md` | testo sotto `---` | Il secondo paragrafo ripete la frase della home: cambialo o toglilo. Al posto del `DA COMPLETARE` scrivi cosa cerchi (tirocinio, collaborazioni, lavori su commissione) e da quando. |
-| `contenuti/about.md` | `foto:` | Vuoto. Una tua foto (anche sul set o al PC) è la cosa più "umana" che puoi aggiungere. Metti il file in `contenuti/` e scrivi qui il nome. |
+| `contenuti/about.md` | `foto:` | Fatto: `foto.jpg`. Per cambiarla sostituisci `contenuti/foto.jpg` con un file con lo stesso nome. |
 
 ## 2. Progetti da completare
 
@@ -38,7 +38,7 @@ Le pagine con `breve: sì` sono **schede brevi**: bastano una o due righe e un'i
 
 | Cartella in `contenuti/progetti/` | Formato | Cosa manca |
 |---|---|---|
-| `la-voie-en-rouge` | lungo (in evidenza) | Di cosa parla il corto (2–3 frasi, senza finale); come è nata la sceneggiatura; i crediti (regia, fotografia, montaggio, cast); una copertina vera |
+| `la-voie-en-rouge` | lungo (in evidenza) | ~~Di cosa parla il corto~~ (fatto); come è nata la sceneggiatura; i crediti (regia, fotografia, montaggio, cast); una copertina vera |
 | `fenice-citoplasmatica` | breve | Un esempio concreto di enigma; il resto del gruppo nei crediti; una copertina vera. Controlla anche che i 3 link dei materiali siano condivisi con "Chiunque abbia il link" |
 | `ricordo-in-vhs` | breve | Una riga su cosa vedeva il visitatore; il resto del gruppo; una copertina vera |
 | `serious-game-campeggio` | breve | Una riga su una meccanica e a che punto è; il resto del gruppo; una copertina vera (anche uno screenshot da Unity) |
