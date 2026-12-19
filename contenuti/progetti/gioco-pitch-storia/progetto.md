@@ -23,4 +23,5 @@ La meccanica centrale è muoversi tra piani di profondità diversi, navigando am
 
 Il documento comprende riferimenti, stile grafico, target, confronto con giochi simili (Limbo, Unravel, Flat Kingdom), cronoprogramma fino al lancio, budget e piani futuri.
 
-<!-- LINK DA INSERIRE: pitch (vedi LINK-DA-CARICARE.md) -->
+<!-- LINK DA INSERIRE: nella riga sotto cancella i segni di commento (all'inizio e alla fine) e metti al posto di INCOLLA-QUI il link Canva di sola visualizzazione (finisce con /view). Vedi LINK-DA-CARICARE.md -->
+<!-- [Guarda il pitch su Canva](INCOLLA-QUI) -->

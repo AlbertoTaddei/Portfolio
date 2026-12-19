@@ -7,14 +7,15 @@ intro: Un cortometraggio ambientato nella Torino notturna. Ho curato la sceneggi
 ruolo: Sceneggiatura
 evidenza: sì
 software: Premiere Pro
-crediti: Sceneggiatura — Alberto Taddei · [DA COMPLETARE: regia, fotografia, montaggio, cast]
+crediti: Sceneggiatura — Alberto Taddei
+# DA COMPLETARE nei crediti: regia, fotografia, montaggio, cast
 contesto: Produzione Cinematografica, Politecnico di Torino (2021–2022)
 ---
-[DA COMPLETARE: di cosa parla il corto, in due o tre frasi, senza svelare il finale.]
+Torino, gennaio. La città è fredda e le vie sono poco popolate. Eravamo appena usciti dalla pandemia e volevamo affrontare la paura e la sfiducia nei confronti degli altri, prendendo come esempio un ragazzo spaventato che deve tornare a casa dopo una festa.
 
-## La scrittura
+È l'inizio di una storia che lo vede affondare piano piano nelle sue paure, perdendo sempre più la capacità di distinguere cosa è giusto e cosa non lo è.
 
-[DA COMPLETARE: da dove è nata l'idea, come avete lavorato alla sceneggiatura, cosa ti piace di più del risultato.]
+<!-- DA COMPLETARE (sezione "La scrittura"): da dove è nata l'idea, come avete lavorato alla sceneggiatura, cosa ti piace di più del risultato. -->
 
 ## Il risultato
 

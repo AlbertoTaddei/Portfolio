@@ -192,6 +192,7 @@ export async function caricaProgetti(dir, opzioni) {
       slug: slugCategoria(categoria.nome),
       anno: Number(dati.anno),
       evidenza: normalizzaBooleano(dati.evidenza),
+      breve: normalizzaBooleano(dati.breve),
       ordine: testo(dati.ordine) === "" ? undefined : Number(dati.ordine),
       intro,
       software: lista(dati.software),

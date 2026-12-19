@@ -1,0 +1,13 @@
+---
+permalink: sitemap.xml
+eleventyExcludeFromCollections: true
+---
+{#- Elenco delle pagine per i motori di ricerca (si genera da solo). -#}
+<?xml version="1.0" encoding="utf-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>{{ '/' | url | assoluto }}</loc></url>
+  <url><loc>{{ '/about/' | url | assoluto }}</loc></url>
+  {%- for p in progetti %}
+  <url><loc>{{ p.url | url | assoluto }}</loc></url>
+  {%- endfor %}
+</urlset>

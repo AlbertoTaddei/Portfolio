@@ -23,4 +23,5 @@ Il popolo Trashy viene da un pianeta sommerso dalla pulizia e cerca una nuova ca
 
 Bambini e ragazzi, famiglie, insegnanti e cittadini responsabili. Il budget stimato per 80 cassonetti, app, server, comunicazione e un anno di manutenzione va da 60.000 a 110.000 €.
 
-<!-- LINK DA INSERIRE: presentazione completa (vedi LINK-DA-CARICARE.md) -->
+<!-- LINK DA INSERIRE: nella riga sotto cancella i segni di commento (all'inizio e alla fine) e metti al posto di INCOLLA-QUI il link Canva di sola visualizzazione (finisce con /view). Vedi LINK-DA-CARICARE.md -->
+<!-- [Guarda la presentazione completa su Canva](INCOLLA-QUI) -->
