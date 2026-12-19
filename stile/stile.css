@@ -29,6 +29,11 @@
   --font-tv: "VT323", ui-monospace, monospace;
   --font-testo: "IBM Plex Mono", ui-monospace, monospace;
   --font-pennarello: "Permanent Marker", "Comic Sans MS", cursive;
+  /* Cursore pixel (disegni in stile/cursore/). I due numeri sono l'hotspot:
+     il punto che clicca, in pixel dall'angolo in alto a sinistra (qui la punta della freccia).
+     La parola finale è il cursore di riserva se l'immagine non si carica. */
+  --cursore: url("cursore/freccia.svg") 2 0, auto;
+  --cursore-link: url("cursore/freccia-link.svg") 2 0, pointer;
   color-scheme: dark;
 }
 
@@ -57,9 +62,11 @@ body {
   text-transform: uppercase;
 }
 
+html { cursor: var(--cursore); }
 a { color: inherit; text-decoration: none; }
 a:hover { color: #ffffff; }
-button { font-family: inherit; cursor: pointer; }
+button { font-family: inherit; }
+:is(a[href], button, summary, label, select, [role="button"]):not(:disabled) { cursor: var(--cursore-link); }
 
 a:focus-visible,
 button:focus-visible,

@@ -124,6 +124,7 @@ Funzionano anche i link `youtu.be/…` e `youtube.com/shorts/…`. Per far parti
 - **Nome, email, LinkedIn, curriculum:** `contenuti/impostazioni.json`. Il curriculum è un link (per esempio a Google Drive) che si apre in una nuova scheda: il sito non fa scaricare niente. Se lasci `"linkedin": ""` o `"curriculum": ""`, quel link sparisce.
 - **Categorie e colori:** sempre in `impostazioni.json`, nella lista `categorie`. L'ordine della lista è l'ordine dei bottoni del filtro. Se rinomini una categoria, aggiorna anche i progetti che la usano.
 - **Scritte fisse** ("Tutti i progetti", "← Precedente", il messaggio della pagina che non esiste…): `contenuti/testi.json`.
+- **Cursore:** i disegni sono in `stile/cursore/` (`freccia.svg` normale, `freccia-link.svg` sopra le cose cliccabili). Puoi sostituirli con altri `.svg` o `.png` con lo stesso nome, al massimo 32×32 pixel. Se la punta del nuovo disegno non è in alto a sinistra, cambia i due numeri accanto a `--cursore` e `--cursore-link` all'inizio di `stile/stile.css`: sono la posizione in pixel del punto che clicca.
 
 > Nei file `.json` fai attenzione alle **virgolette** e alle **virgole** tra una riga e l'altra (l'ultima riga di un elenco non ha la virgola). Se sbagli, il sito te lo dice (sezione 8).
 
