@@ -1,11 +1,11 @@
 ---
 sottotitolo: Ingegneria del cinema e dei mezzi di comunicazione · Politecnico di Torino
 foto: foto.jpg
-frase: Risolvo problemi: è quello che mi piace fare.
+frase: Tra un'idea e il prodotto finito c'è un metodo: io costruisco quello.
 software: Blender, Substance Painter, Premiere Pro, Procreate, Unity (C#), Figma, Python, React, HTML
 ---
-Sono uno studente magistrale in Ingegneria del cinema e dei mezzi di comunicazione al Politecnico di Torino. Mi appassionano la storia e la narrazione, e mi entusiasma creare cose che possano emozionare altre persone.
+Sono uno studente magistrale in Ingegneria del cinema e dei mezzi di comunicazione al Politecnico di Torino. Nei progetti di gruppo finisco quasi sempre a guidare la parte tecnica: capire i software, decidere come si lavora, costruire la pipeline e trascinare tutti nella stessa direzione.
 
-Mi muovo tra sceneggiatura, modellazione 3D e progetti interattivi: storytelling, worldbuilding e game design sono il filo che li tiene insieme.
+Mi appassionano le storie e i mondi in cui succedono, ma il mio posto è dove narrazione e tecnica si incontrano: supervisione tecnica, workflow e problem solving per produzioni audiovisive, dall'animazione ai progetti interattivi.
 
-<!-- DA COMPLETARE: cosa cerchi — collaborazioni, tirocini, lavori su commissione. -->
+Cerco collaborazioni e opportunità in ambito audiovisivo dove portare questo sguardo: se hai un progetto in mente, scrivimi.
