@@ -24,6 +24,7 @@ test("carica i progetti pubblicati, in ordine", async () => {
   assert.equal(alfa.colore, "#ef4444");
   assert.equal(alfa.anno, 2024);
   assert.equal(alfa.evidenza, true);
+  assert.equal(alfa.breve, false);
   assert.deepEqual(alfa.software, ["Blender", "DaVinci Resolve"]);
   assert.equal(alfa.precedente, null);
   assert.equal(alfa.successivo.titolo, "Beta");

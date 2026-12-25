@@ -21,6 +21,9 @@ permalink: /
   <span class="righe" aria-hidden="true"></span><span class="vignetta" aria-hidden="true"></span>
   <div class="osd osd--sx" aria-hidden="true"><span class="lampeggia">●</span> PLAY ►</div>
   <div class="osd osd--dx" aria-hidden="true">SP <span class="contatore">0:00:00</span><br><span class="osd-data"></span></div>
+  {%- if sito.apertura and sito.apertura.video %}
+  <button class="apertura-pausa" type="button" aria-pressed="false" data-pausa="{{ testi.pausaApertura }}" data-riprendi="{{ testi.riprendiApertura }}">{{ testi.pausaApertura }}</button>
+  {%- endif %}
   <div class="contenitore apertura-testo">
     <h1 class="apertura-nome"><span class="doppia singhiozzo">{{ sito.nome }}</span></h1>
     {%- if testi.aperturaTesto %}<p class="testo apertura-frase">{{ testi.aperturaTesto }}</p>{% endif %}

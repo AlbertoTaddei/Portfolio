@@ -40,8 +40,14 @@ export default function (eleventyConfig) {
   }
 
   // Video e immagini dell'apertura e dello showreel (contenuti/media/).
-  if (existsSync(join(CONTENUTI, "media"))) {
-    eleventyConfig.addPassthroughCopy({ [join(CONTENUTI, "media")]: "media" });
+  // Si pubblicano solo i file usati: lo showreel spento non finisce online.
+  {
+    const { apertura, showreel } = leggiDati(CONTENUTI).sito;
+    const usati = [apertura?.video, apertura?.immagine];
+    if (showreel?.attivo) usati.push(showreel.video, showreel.immagine);
+    for (const file of usati) {
+      if (file && existsSync(join(CONTENUTI, file))) eleventyConfig.addPassthroughCopy({ [join(CONTENUTI, file)]: file });
+    }
   }
 
   eleventyConfig.addWatchTarget(CONTENUTI);
@@ -56,6 +62,8 @@ export default function (eleventyConfig) {
   eleventyConfig.on("eleventy.before", () => { progetti = undefined; });
 
   eleventyConfig.addGlobalData("sito", () => leggiDati(CONTENUTI).sito);
+  // Indirizzo pubblico (vuoto in locale): serve per sitemap e indirizzo canonico.
+  eleventyConfig.addGlobalData("sitoUrl", () => SITO_URL);
   eleventyConfig.addGlobalData("testi", () => leggiDati(CONTENUTI).testi);
   eleventyConfig.addGlobalData("progetti", () => caricaUnaVolta());
   eleventyConfig.addGlobalData("about", () => caricaAbout(CONTENUTI, opzioni()));

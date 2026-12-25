@@ -15,6 +15,7 @@ software: Blender, DaVinci Resolve     # facoltativo: separati da virgole
 crediti: Regia — Nome · Fotografia — Nome   # facoltativo
 ruolo: Regia · Montaggio               # facoltativo: cosa hai fatto tu (compare nella home)
 contesto: Corso, università            # facoltativo
+breve: no                              # facoltativo: "sì" = scheda breve (copertina, intro e poche righe)
 bozza: no                              # facoltativo: "sì" = nascosto dal sito
 ---
 Testo del progetto. Paragrafi separati da una riga vuota.
