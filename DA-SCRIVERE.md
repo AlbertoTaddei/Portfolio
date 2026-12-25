@@ -50,6 +50,21 @@ Le pagine con `breve: sì` sono **schede brevi**: bastano una o due righe e un'i
 **Copertine segnaposto** (rettangolo colorato con il titolo): `la-voie-en-rouge`, `fenice-citoplasmatica`,
 `ricordo-in-vhs`, `serious-game-campeggio`, `narrativa`. Sostituisci il file `copertina.jpg` con un fotogramma o un'immagine vera, con lo stesso nome.
 
+## 2b. Nuovi progetti Tech Art & VFX (nascosti finché non li pubblichi)
+
+Sono tre bozze con `bozza: sì`, quindi **non compaiono sul sito**. Per pubblicarne una: completa i punti `DA COMPLETARE`
+e cancella la riga `bozza: sì`. La nuova categoria **Tech Art & VFX** compare nel filtro solo quando c'è almeno un progetto pubblicato.
+
+| Cartella | Cosa c'è già | Cosa manca |
+|---|---|---|
+| `gaussian-splatting` | Cos'è la tecnica, la proposta al Comune di Venaria (dal documento di proposta) | Com'è andata davvero, il tuo ruolo, software, immagini, link al video |
+| `ronin-motion-capture` | La scena (dalla sceneggiatura) | Chi l'ha scritta, come l'avete realizzata, il tuo ruolo, un video |
+| `vfx-fanny` | La struttura e l'elenco di cosa c'è su Drive | Tutto il testo: trama, cosa hai fatto tu, prima/dopo, crediti |
+
+Le tre copertine sono segnaposto viola: sostituisci `copertina.jpg` con un fotogramma vero.
+
+---
+
 ## 3. Intro dei progetti (campo `intro:` in ogni `progetto.md`)
 
 Quasi tutte finiscono con *"Ho curato…"* / *"Mi sono occupato di…"*: il ruolo compare già nel riquadro "Ruolo",

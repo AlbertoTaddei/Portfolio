@@ -37,7 +37,7 @@ Puoi aprire e modificare i file con qualsiasi editor di testo. Il Blocco note va
 | Campo | Obbligatorio | Cosa scrivere |
 |---|---|---|
 | `titolo` | sì | il titolo del progetto |
-| `categoria` | sì | `Film Making`, `Renders`, `Videogames` oppure `Others` (scritte esattamente così) |
+| `categoria` | sì | `Film Making`, `Renders`, `Videogames`, `Tech Art & VFX` oppure `Others` (scritte esattamente così) |
 | `anno` | sì | 4 cifre, es. `2025` |
 | `copertina` | sì | il nome del file, es. `copertina.jpg` |
 | `intro` | no | una o due righe che compaiono sotto il titolo. Se la togli, il sito usa il primo paragrafo del testo |

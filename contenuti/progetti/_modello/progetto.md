@@ -4,7 +4,7 @@
 # Le cartelle che iniziano con "_" (come questa) non compaiono nel sito.
 
 titolo: Titolo del progetto            # obbligatorio
-categoria: Film Making                 # obbligatorio: Film Making, Renders, Videogames oppure Others
+categoria: Film Making                 # obbligatorio: Film Making, Renders, Videogames, Tech Art & VFX oppure Others
 anno: 2025                             # obbligatorio: 4 cifre
 copertina: copertina.jpg               # obbligatorio: file nella cartella (jpg, png o webp)
 
