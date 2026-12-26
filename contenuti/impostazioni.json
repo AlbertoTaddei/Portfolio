@@ -24,6 +24,11 @@
       "nome": "Others",
       "colore": "#4ade80",
       "effetto": "nastro"
+    },
+    {
+      "nome": "Tech Art & VFX",
+      "colore": "#a78bfa",
+      "effetto": "pixel"
     }
   ],
   "versioneCompatta": false,
