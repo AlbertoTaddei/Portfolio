@@ -5,7 +5,7 @@ anno: 2026
 copertina: copertina.jpg
 intro: Un cortometraggio in Unreal Engine 5, in bianco e nero come un vecchio film di samurai: un ronin assedia il castello di un daimyo.
 contesto: Technical Art for Cinema and Media Industries, Politecnico di Torino (2026)
-crediti: Alberto Taddei · Simone Aronica
+crediti: Alberto Taddei · Simone Aronica (scena scritta da Simone)
 software: Unreal Engine 5.7, MetaHuman, Rokoko, Niagara, Blender, DaVinci Resolve
 ruolo: Animazione · Luci · Regia · Storyboard · Rig · Doppiaggio
 bozza: sì
@@ -32,4 +32,4 @@ Le inquadrature sono montate in Sequencer, con un master shot e sottosequenze co
 
 In Niagara abbiamo fatto la pioggia, con un evento di collisione che genera gli schizzi, e i fuochi che si trasformano in fumo, con curl noise. Solo il fuoco gira su GPU.
 
-<!-- DA COMPLETARE: la tuta mocap: hai indossato tu la tuta (recitato) o l'hai solo preparata? Chi ha scritto la scena? Aggiungi il video finale (su YouTube) e due o tre screenshot. Nel campo "ruolo" in alto scrivi cosa hai fatto tu e cosa Simone. -->
+<!-- DA COMPLETARE: la tuta mocap: l'hai indossata tu (recitato) o solo preparata? Aggiungi il video finale (su YouTube) e due o tre screenshot. -->

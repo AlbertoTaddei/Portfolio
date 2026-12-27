@@ -6,9 +6,8 @@ copertina: copertina.jpg
 intro: Un ambiente costruito in Unreal Engine 5 a partire da un concept in bianco e nero, pensato per essere scalabile, vivo e leggero da renderizzare.
 crediti: Alberto Taddei · Simone Aronica
 contesto: Technical Art for Cinema and Media Industries, Politecnico di Torino (2026)
-ruolo: Environment art · Concept e scena · Terraforming e posizionamento asset
+ruolo: Environment art · Concept e scena · Terraforming e asset · PCG · Ottimizzazione
 software: Unreal Engine 5.7, PCG, Niagara, Lumen, Blender, Upscayl
-# (il campo ruolo è scritto da quello che hai detto: correggilo tu. Resta da chiarire chi ha fatto PCG, ottimizzazione e nuvola)
 bozza: sì
 ---
 Il primo esercizio del corso chiedeva di costruire un mondo in Unreal Engine. Siamo partiti da un concept in bianco e nero e dai riferimenti, e da lì abbiamo costruito la scena.
@@ -33,4 +32,4 @@ Il tonemapper è AgX, caricato con il plugin OCIO. La nebbia è doppia: l'Expone
 
 Mesh esterne ricolorate, pezzi di terreno 3D posizionati a mano, texture portate a 8K con Upscayl, shader RVT dei materiali Quixel e decal.
 
-<!-- DA COMPLETARE: scrivi cosa hai fatto tu e cosa Simone (campo "ruolo" in alto). Aggiungi 3 o 4 screenshot (concept b/n accanto al risultato finale) e il video "Tech Overview" dall'Assignement 1 su Drive, meglio su YouTube. -->
+<!-- DA COMPLETARE: controlla il campo "ruolo" in alto (nuvola? materiali di Simone?). Aggiungi 3 o 4 screenshot (concept b/n accanto al risultato finale) e il video "Tech Overview" dall'Assignement 1 su Drive, meglio su YouTube. -->
