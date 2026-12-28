@@ -6,8 +6,9 @@ copertina: copertina.jpg
 intro: Un progetto di gruppo per il corso di VFX, con riprese dal vero ed elementi in CG integrati in post.
 contesto: VFX, Politecnico di Torino (2026)
 # crediti: Alberto Taddei · DA COMPLETARE (resto del gruppo)
-# ruolo: DA COMPLETARE
-# software: DA COMPLETARE (Blender? Unreal Engine? compositing?)
+ruolo: Supervisor VFX sul set · Unreal Engine
+# (frase da completare: dimmi anche il resto, es. cosa hai fatto oltre a Unreal)
+# software: DA COMPLETARE (Unreal Engine + cos'altro: Blender, compositing?)
 bozza: sì
 ---
 <!-- DA COMPLETARE: di cosa parla il corto, in due frasi, senza svelare il finale. -->

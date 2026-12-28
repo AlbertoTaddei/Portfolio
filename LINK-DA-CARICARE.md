@@ -10,17 +10,17 @@ anche lei nascosta in un commento:
 Per pubblicarla: **cancella `<!--` all'inizio e `-->` alla fine** di quella riga e metti il link al posto di `INCOLLA-QUI`.
 Risultato: `[Guarda il pitch su Canva](https://www.canva.com/design/…/view)`. Poi cancella anche il commento sopra.
 
-**Attenzione:** i link Canva che termina con `/edit` danno a chiunque li apra il permesso di
+**Attenzione:** i link Canva che finiscono con `/edit` danno a chiunque li apra il permesso di
 **modificare** il design. Sul sito usa il link di sola visualizzazione:
 in Canva → Condividi → "Chiunque abbia il link" → **Può visualizzare** → Copia link (finisce con `/view`).
 
-| Progetto (cartella in `contenuti/progetti/`) | Materiale | Link attuale: **NON incollarlo**, serve solo per ritrovare il design |
+| Progetto (cartella in `contenuti/progetti/`) | Materiale | Titolo del design in Canva |
 |---|---|---|
-| `corto-della-cartomante` | Presentazione del corto (Canva) | https://www.canva.com/design/DAHAozPp2Wc/Y0FMoSEbz3cTTOVV1WyKTw/edit |
-| `videogioco-post-mortem` | Post mortem del videogioco (game design) | https://www.canva.com/design/DAHLmg6uY_g/9qnffPR0w5u1TjvZdCdSlA/edit |
-| `gioco-pitch-storia` | Pitch del gioco (direzione, game design, storia, suoni) | https://www.canva.com/design/DAGpTHAZv3I/NWXNBlcpCffmYtkMW2JCrQ/edit |
-| `trash-it-up-gamification` | Presentazione gamification | https://www.canva.com/design/DAGqJ-kC9Ms/ZX8XWLpQ0shZxpcdk4eY2A/edit |
-| `suono-in-blender` | Confronto del suono in Blender con plugin | https://www.canva.com/design/DAGxiSwRxbw/u_WCU-By56miMg7gSpgElQ/edit |
+| `corto-della-cartomante` | Presentazione del corto (Canva) | Lenormand |
+| `videogioco-post-mortem` | Post mortem del videogioco (game design) | Kima "Post Mortem" |
+| `gioco-pitch-storia` | Pitch del gioco (direzione, game design, storia, suoni) | Luna |
+| `trash-it-up-gamification` | Presentazione gamification | Trash it up |
+| `suono-in-blender` | Confronto del suono in Blender con plugin | Ingegneria del suono |
 
 Cartella Drive con tutti i progetti della magistrale:
 https://drive.google.com/drive/folders/1NuVJTaDchDZ439TH9pqp0zUuj_G8wxDs
