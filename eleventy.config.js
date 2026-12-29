@@ -28,6 +28,11 @@ export default function (eleventyConfig) {
     SITO_URL && indirizzo ? new URL(indirizzo, SITO_URL.endsWith("/") ? SITO_URL : `${SITO_URL}/`).href : indirizzo
   );
 
+  // Le note `<!-- ... -->` che scrivi nei file dei contenuti servono a te: non finiscono nelle pagine pubblicate.
+  eleventyConfig.addTransform("senza-commenti", function (contenuto) {
+    return (this.page.outputPath || "").endsWith(".html") ? contenuto.replace(/<!--(?!\[if)[\s\S]*?-->/g, "") : contenuto;
+  });
+
   eleventyConfig.addPassthroughCopy({ stile: "stile" });
   eleventyConfig.addPassthroughCopy({ script: "script" });
   for (const [famiglia, pesi] of Object.entries(FONT)) {

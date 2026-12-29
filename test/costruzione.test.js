@@ -160,3 +160,14 @@ test("Final #3: il workflow usa il percorso calcolato da GitHub Pages", () => {
   assert.match(wf, /steps\.pages\.outputs\.base_url/);
   assert.ok(wf.indexOf("configure-pages") < wf.indexOf("npm run build"));
 });
+
+test("i commenti HTML dei contenuti non arrivano nelle pagine pubblicate", async () => {
+  const dir = await copiaEsempio();
+  const f = join(dir, "progetti", "alfa", "progetto.md");
+  const orig = readFileSync(f, "utf8");
+  await writeFile(f, `${orig}\n\n<!-- NOTA-PRIVATA-DI-ALBY -->\n`);
+  const out = await costruisci({ contenuti: dir });
+  assert.ok(!leggi(out, "progetti/alfa/index.html").includes("NOTA-PRIVATA-DI-ALBY"));
+  assert.ok(leggi(out, "progetti/alfa/index.html").includes("<html"));
+  await rm(dir, { recursive: true });
+});

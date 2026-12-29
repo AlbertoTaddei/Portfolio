@@ -52,11 +52,21 @@ Le pagine con `breve: sì` sono **schede brevi**: bastano una o due righe e un'i
 
 ## 2b. Nuovi progetti Tech Art & VFX (nascosti finché non li pubblichi)
 
-Sono tre bozze con `bozza: sì`, quindi **non compaiono sul sito**. Per pubblicarne una: completa i punti `DA COMPLETARE`
+Sono quattro bozze con `bozza: sì`, quindi **non compaiono sul sito**. Per pubblicarne una: completa i punti `DA COMPLETARE`
 e cancella la riga `bozza: sì`. La nuova categoria **Tech Art & VFX** compare nel filtro solo quando c'è almeno un progetto pubblicato.
 
 | Cartella | Cosa c'è già | Cosa manca |
 |---|---|---|
+| `unreal-worldbuilding` | Il processo dall'Assignment 1 (terreno, materiali, vegetazione, vita, luce, set dressing) | Controlla il ruolo, screenshot (concept b/n e risultato), video "Tech Overview" |
+| `ronin-motion-capture` | Stile, personaggi, animazione, cinematica e VFX (dagli Assignment 2 e 5) | Se hai indossato tu la tuta, video finale, screenshot |
+| `gaussian-splatting` | Scheda breve: lavoro di Simone, tu alle riprese | Screenshot dello splat, link al video; valuta se tenerla |
+| `vfx-fanny` | Solo il tuo ruolo (supervisor VFX sul set, Unreal) | Trama, gruppo, cosa hai fatto, prima/dopo, video finale |
+
+Le copertine sono segnaposto viola: sostituisci `copertina.jpg` con un fotogramma vero.
+
+**Nota:** i commenti `<!-- ... -->` nei file dei progetti non finiscono più nelle pagine pubblicate (prima restavano nel codice sorgente).
+
+---|---|---|
 | `gaussian-splatting` | Cos'è la tecnica, la proposta al Comune di Venaria (dal documento di proposta) | Com'è andata davvero, il tuo ruolo, software, immagini, link al video |
 | `ronin-motion-capture` | La scena (dalla sceneggiatura) | Chi l'ha scritta, come l'avete realizzata, il tuo ruolo, un video |
 | `vfx-fanny` | La struttura e l'elenco di cosa c'è su Drive | Tutto il testo: trama, cosa hai fatto tu, prima/dopo, crediti |
